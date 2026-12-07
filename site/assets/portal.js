@@ -4,7 +4,7 @@
     ["/portal/", "Home"],
     ["https://ezysales.site/", "Listings ↗"],
     ["/portal/calculators.html", "Calculators"],
-    ["/portal/onboarding.html", "Onboarding"],
+    ["/portal/onboarding.html", "Training"],
     ["/portal/coaching.html", "Coaching"],
     ["/portal/toolkit/", "Scripts"],
     ["/portal/toolkit/marketing.html", "Copywriting"],

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Onboarding topics · EzySales Academy</title>
+<title>Training syllabus · EzySales Academy</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#12355b">
 <link rel="icon" href="/assets/logo-mark.svg">
@@ -16,72 +16,78 @@
 <main>
 <section class="home">
   <div class="wrap">
-    <h1>Onboarding topics</h1>
-    <p style="text-align:center;color:var(--soft);margin:-8px 0 20px">Tap a topic to present it.</p>
-    <div class="apps" id="topics"></div>
+    <h1>Training syllabus</h1>
+    <p class="sub">Rookie to Professional · <span id="count"></span></p>
+    <div class="cta" style="justify-content:center;margin:0 0 26px"><button class="btn present" id="overview">▶ Present syllabus overview</button></div>
+    <div id="stages"></div>
   </div>
 </section>
+<style>
+.home .sub{text-align:center;color:var(--soft);margin:-8px 0 14px}
+.syl-stage{max-width:560px;margin:0 auto 30px}
+.syl-stage h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 2px}
+.syl-stage p{color:var(--soft);font-size:14px;margin:0 0 12px}
+.app.syl{aspect-ratio:auto;min-height:132px;position:relative;padding:22px 8px 12px;justify-content:flex-start}
+.app.syl .t{font-size:13px}
+.app .no{position:absolute;left:10px;top:8px;font-size:12px;font-weight:800;color:var(--soft)}
+@media (min-width:640px){.app.syl .t{font-size:14px}}
+</style>
 <script src="/assets/academy.js"></script>
+<script src="/portal/syllabus-data.js"></script>
 <script>
-// Built-in topics, used until the Google Sheet's "Topics" tab can be read.
-// Each slide: [title, text, [points], video link]
-let TOPICS = [
-  { t: "Intro to Real Estate", icon: "🏠", slides: [
-    ["What a REN does", "We help people make one of the biggest decisions of their life.", ["Help owners sell or rent their property", "Help buyers find the right home", "Guide clients from viewing to keys"]],
-    ["The deal journey", "Every sale follows the same path.", ["Listing & marketing", "Viewing", "Booking", "Loan & SPA", "Keys"]],
-    ["How you succeed here", "Consistency beats talent.", ["Follow the weekly rhythm", "Hit your weekly targets", "Learn one new skill every week"]]] },
-  { t: "Getting Set Up", icon: "🛠️", slides: [
-    ["Get a business number", "Clients trust RENs who look official. Keep work and personal calls apart."],
-    ["Install WhatsApp Business", "Set quick replies, labels, catalogue, profile photo and working hours."],
-    ["Prepare your social media", "Clean up Facebook, TikTok and Instagram so they are buyer-friendly."],
-    ["Get a professional photo", "Your branding starts with your face. An AI headshot works if you have no studio photo."],
-    ["Create a buyer Google Form", "Collect budget, area, loan status and requirements in one link."],
-    ["Announce yourself", "Post that you are now a REN to reach your first warm leads."]] },
-  { t: "Know Your Projects", icon: "🏗️", slides: [
-    ["Learn our projects", "Understand pricing, layouts and loan figures before you talk to buyers.", ["Price range and unit types", "Layouts and sizes", "Monthly instalment estimates"]]] },
-  { t: "Posting & Copywriting", icon: "✍️", slides: [
-    ["Daily posting routine", "Post every day to attract buyers. Same time, every day."],
-    ["Copywriting basics", "Simple structures for captions that sell. Try the Copywriting generator in the Academy."]] },
-  { t: "Leads & Follow-up", icon: "📞", slides: [
-    ["Follow-up system", "When to message, what to say and how to track it. Use the Scripts page."],
-    ["Finding buyers", "Low-cost ways to find buyers every week."]] },
-  { t: "Appointments & Viewings", icon: "🤝", slides: [
-    ["Appointment skills", "How to talk, build trust and qualify clients."],
-    ["Viewing checklist", "Be ready before the client arrives.", ["Confirm the time with owner or tenant", "Bring name card and brochure", "Check water pressure, wiring and leaks", "Note parking and surroundings", "Collect feedback after the viewing"]]] },
-  { t: "Presentation Skills", icon: "🎤", slides: [
-    ["Presentation skills", "Pitch frameworks for projects and subsale."]] },
-  { t: "Closing", icon: "🏆", slides: [
-    ["Closing techniques", "Handle objections and secure the booking."],
-    ["Buyer behaviour", "How a RM300k buyer thinks differently from a RM500k buyer."],
-    ["Loan documents", "Collect these early so the loan moves fast.", ["IC copy, front and back", "Latest 3 months payslips", "Latest 3 to 6 months bank statements", "Latest EPF statement", "Latest Borang BE or EA form"]]] },
-].map(x => ({ ...x, slides: x.slides.map(([t, p, list, v]) => ({ t, p: p || "", list: list || null, v: v || "" })) }));
-
-const draw = () => {
-  document.getElementById("topics").innerHTML = TOPICS.map((x, i) => `<a class="app" href="#" data-i="${i}"><span class="ic">${esc(x.icon)}</span><span class="t">${esc(x.t)}</span></a>`).join("");
+let STAGES, TOPICS;
+const nn = n => String(n).padStart(2, "0");
+const fromBuiltIn = () => {
+  STAGES = SYLLABUS.stages.map(([name, focus]) => ({ name, focus }));
+  TOPICS = SYLLABUS.topics.map(([no, stage, icon, title, learn, task, tool]) => ({ no, stage, icon, title, learn, task, tool,
+    slides: SYLLABUS.slides.filter(s => s[0] === no).map(([, t, p, list, v]) => ({ t, p: p || "", list: list || null, v: v || "" })) }));
 };
-document.getElementById("topics").onclick = e => {
-  const a = e.target.closest("[data-i]"); if (!a) return; e.preventDefault();
-  const x = TOPICS[a.dataset.i];
+const draw = () => {
+  document.getElementById("count").textContent = `${TOPICS.length} topics`;
+  document.getElementById("stages").innerHTML = STAGES.map(st => {
+    const list = TOPICS.filter(x => x.stage === st.name); if (!list.length) return "";
+    return `<div class="syl-stage"><h2>${esc(st.name)}</h2>${st.focus ? `<p>${esc(st.focus)}</p>` : ""}<div class="apps">${list.map(x =>
+      `<a class="app syl" href="#" data-no="${esc(x.no)}"><span class="no">${nn(x.no)}</span><span class="ic">${esc(x.icon || "📘")}</span><span class="t">${esc(x.title)}</span></a>`).join("")}</div></div>`;
+  }).join("");
+};
+const topicSlides = x => [
+  { icon: x.icon, k: `${x.stage} · Topic ${nn(x.no)}`, t: x.title, p: x.learn },
+  ...x.slides.map((s, i) => ({ k: `${nn(x.no)} · ${x.title} · ${i + 1} of ${x.slides.length}`, t: s.t, p: s.p, list: s.list, video: s.v })),
+  ...(x.task ? [{ icon: "📝", k: `${nn(x.no)} · Practice task`, t: "Your task", p: x.task, link: x.tool, linkLabel: "Open tool" }] : []),
+];
+document.getElementById("stages").onclick = e => {
+  const a = e.target.closest("[data-no]"); if (!a) return; e.preventDefault();
+  present(topicSlides(TOPICS.find(x => String(x.no) === a.dataset.no)));
+};
+document.getElementById("overview").onclick = () => {
+  const used = STAGES.filter(st => TOPICS.some(x => x.stage === st.name));
   present([
-    { icon: x.icon, k: "EzySales Academy", t: x.t, list: x.slides.length > 1 ? x.slides.map(s => s.t) : null, ordered: true },
-    ...x.slides.map((s, i) => ({ k: `${x.t} · ${i + 1} of ${x.slides.length}`, t: s.t, p: s.p, list: s.list, video: s.v })),
+    { icon: "🎓", k: "EzySales Academy", t: "Rookie to Professional", p: `Training syllabus · ${TOPICS.length} topics` },
+    ...used.map(st => ({ k: st.name, t: st.focus || st.name, list: TOPICS.filter(x => x.stage === st.name).map(x => `${nn(x.no)} · ${x.title}`) })),
+    { k: "Overview", t: "Your path", nums: used.map(st => [TOPICS.filter(x => x.stage === st.name).length, st.name.split("·")[0].trim()]) },
   ]);
 };
-draw();
+fromBuiltIn(); draw();
 
-// Latest topics from the Google Sheet: one row per slide, rows with the same Topic form one presentation.
-loadTab("Topics").then(rows => {
-  if (!rows) return;
-  const topics = [];
-  for (const r of rows) {
-    const name = r.topic || topics.at(-1)?.t; if (!name || !r["slide title"]) continue;
-    let x = topics.find(y => y.t === name);
-    if (!x) topics.push(x = { t: name, icon: "📘", slides: [] });
-    if (r.icon) x.icon = r.icon;
+// Latest syllabus from the Google Sheet (Syllabus + Slides tabs)
+Promise.all([loadTab("Syllabus"), loadTab("Slides")]).then(([syl, sl]) => {
+  if (!syl) return;
+  const num = v => { const n = parseInt(v, 10); return isNaN(n) ? v : n; };
+  const stages = [], topics = [];
+  let stage = "";
+  for (const r of syl) {
+    if (r.stage) stage = r.stage;
+    if (!stages.find(s => s.name === stage)) stages.push({ name: stage, focus: "" });
+    const st = stages.find(s => s.name === stage); if (r["stage focus"]) st.focus = r["stage focus"];
+    if (!r.topic) continue;
+    topics.push({ no: num(r["no."] ?? r.no ?? topics.length + 1), stage, icon: r.icon, title: r.topic, learn: r["what agents will learn"] || "", task: r["practice task"] || "", tool: safeLink(r["tool link"]), slides: [] });
+  }
+  for (const r of sl || []) {
+    const x = topics.find(t => String(t.no) === String(num(r["no."] ?? r.no))); if (!x || !r["slide title"]) continue;
     const pts = Object.keys(r).filter(k => /^point/.test(k)).map(k => r[k]).filter(Boolean);
     x.slides.push({ t: r["slide title"], p: r.text || "", list: pts.length ? pts : null, v: safeUrl(r["video link"]) });
   }
-  if (topics.length) { TOPICS = topics; draw(); }
+  if (topics.length) { STAGES = stages; TOPICS = topics; draw(); }
 });
 </script>
 </main>

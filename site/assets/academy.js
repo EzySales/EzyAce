@@ -25,6 +25,7 @@
     } catch { return null; }
   };
   window.safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+  window.safeLink = u => /^(https?:\/\/|\/(?!\/))/i.test(u || "") ? u : "";
 
   /* ---------- slide mode ---------- */
   const css = `
@@ -55,7 +56,7 @@
   document.head.append(Object.assign(document.createElement("style"), { textContent: css }));
 
   const e = s => (window.esc ? esc(s) : String(s ?? ""));
-  const render = s => `<div class="sl">${s.icon ? `<div class="icon">${s.icon}</div>` : ""}${s.k ? `<div class="k">${e(s.k)}</div>` : ""}<h2>${e(s.t)}</h2>${s.p ? `<p>${e(s.p)}</p>` : ""}${s.nums ? `<div class="nums">${s.nums.map(([n, l]) => `<div><b>${e(n)}</b><span>${e(l)}</span></div>`).join("")}</div>` : ""}${s.list ? `<${s.ordered ? "ol" : "ul"}>${s.list.map(x => `<li>${e(x)}</li>`).join("")}</${s.ordered ? "ol" : "ul"}>` : ""}${s.video ? `<a class="vid" href="${e(s.video)}" target="_blank" rel="noopener">▶ Watch video</a>` : ""}</div>`;
+  const render = s => `<div class="sl">${s.icon ? `<div class="icon">${s.icon}</div>` : ""}${s.k ? `<div class="k">${e(s.k)}</div>` : ""}<h2>${e(s.t)}</h2>${s.p ? `<p>${e(s.p)}</p>` : ""}${s.nums ? `<div class="nums">${s.nums.map(([n, l]) => `<div><b>${e(n)}</b><span>${e(l)}</span></div>`).join("")}</div>` : ""}${s.list ? `<${s.ordered ? "ol" : "ul"}>${s.list.map(x => `<li>${e(x)}</li>`).join("")}</${s.ordered ? "ol" : "ul"}>` : ""}${s.video || s.link ? `<div style="display:flex;gap:12px;flex-wrap:wrap">${s.video ? `<a class="vid" href="${e(s.video)}" target="_blank" rel="noopener">▶ Watch video</a>` : ""}${s.link ? `<a class="vid" href="${e(s.link)}" target="_blank" rel="noopener" style="background:rgba(255,255,255,.14)">${e(s.linkLabel || "Open tool")} ↗</a>` : ""}</div>` : ""}</div>`;
 
   window.present = (slides, start = 0) => {
     let i = start;
