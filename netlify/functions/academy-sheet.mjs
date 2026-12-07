@@ -3,7 +3,7 @@
 // The sheet must be shared "Anyone with the link: Viewer" (or published to the web).
 import { COOKIE, checkToken, readCookie } from "../team-token.mjs";
 
-const SHEET_ID = "1Z8LPhnxkdTSxjLqWgKqZyu1gnNajxmXoyIaS6sGJbBg";
+const SHEET_ID = "1hyGk8pV9Iho6wzNHLnQKehzyh621rHoh4P4siZNb2aU";
 const TABS = ["Topics", "Targets", "Rhythm"];
 
 export default async req => {
