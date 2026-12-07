@@ -2,6 +2,7 @@
 (() => {
   const NAV = [
     ["/portal/", "Home"],
+    ["https://ezysales.site/", "Listings ↗"],
     ["/portal/onboarding.html", "Onboarding"],
     ["/portal/coaching.html", "Coaching"],
     ["/portal/toolkit/", "Scripts"],
@@ -9,7 +10,6 @@
     ["/portal/calculators.html", "Calculators"],
     ["/portal/projects.html", "Projects"],
     ["/portal/library.html", "Library"],
-    ["https://ezysales.site/", "Listings ↗"],
   ];
   const here = location.pathname.replace(/index\.html$/, "");
   const top = document.getElementById("top");

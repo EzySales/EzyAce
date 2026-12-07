@@ -167,3 +167,15 @@ footer a{color:#fff}
 .kpi span{color:var(--soft);font-size:14px}
 .soon{display:inline-block;font-size:12px;font-weight:700;background:#eef1f5;color:var(--soft);padding:3px 10px;border-radius:999px;margin-left:6px;vertical-align:middle}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;z-index:50}
+
+/* academy home: 3 x 3 app tiles */
+.home{padding:28px 0 56px}
+.home h1{font-size:22px;text-align:center;margin-bottom:20px;color:var(--brand)}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:560px;margin:0 auto}
+.app{aspect-ratio:1;background:var(--bg);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .15s,box-shadow .15s;padding:8px}
+.app:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(18,53,91,.1)}
+.app .ic{width:54px;height:54px;border-radius:16px;background:#fff1ec;display:grid;place-items:center;font-size:28px}
+.app .t{font-size:14px;font-weight:700;text-align:center;line-height:1.2}
+.app.main{background:var(--brand);border-color:var(--brand);color:#fff}
+.app.main .ic{background:rgba(255,255,255,.14)}
+@media (min-width:640px){.app .ic{width:64px;height:64px;font-size:32px}.app .t{font-size:15px}}
