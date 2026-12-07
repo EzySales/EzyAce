@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Library · EzySales team</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12355b">
+<link rel="icon" href="/assets/logo-mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800\&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header id="top"></header>
+<script src="/assets/portal.js"></script>
+<main>
+<div class="wrap p-head"><h1>Library</h1><p>Training videos, forms and guides. More are being added.</p></div>
+<div class="wrap p-body">
+  <h2 style="font-size:22px">🎥 Training videos</h2>
+  <div class="grid" id="videos"></div>
+  <h2 style="font-size:22px;margin-top:40px">📄 Forms, guides &amp; marketing</h2>
+  <div class="grid" id="docs"></div>
+</div>
+<script>
+/* Add a link to any item below and it becomes clickable. Leave url "" to show "Coming soon". */
+const VIDEOS = [
+  ["📸", "How to post listings", "Mudah, iProperty, Facebook Marketplace.", ""],
+  ["💬", "Replying to leads", "Turn enquiries into appointments.", ""],
+  ["🏡", "Viewing skills", "Scripts and techniques for viewings.", ""],
+  ["📝", "Closing process", "Booking → loan → SPA timeline.", ""],
+];
+const DOCS = [
+  ["📄", "Booking form", "PDF to print or send.", ""],
+  ["📄", "Tenancy agreement sample", "", ""],
+  ["📄", "SPA sample", "", ""],
+  ["📚", "Viewing SOP checklist", "Also in Scripts → Checklists.", "/portal/toolkit/#information"],
+  ["📚", "Loan documents checklist", "Also in Scripts → Checklists.", "/portal/toolkit/#information"],
+  ["🎨", "Canva poster templates", "", ""],
+  ["📊", "KPI tracker (Google Sheet)", "", ""],
+];
+const draw = (id, list) => document.getElementById(id).innerHTML = list.map(([i, t, d, u]) => u
+  ? `<a class="box" href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}><div class="ic">${i}</div><h3>${esc(t)}</h3>${d ? `<p>${esc(d)}</p>` : ""}<span class="go">Open →</span></a>`
+  : `<div class="box"><div class="ic">${i}</div><h3>${esc(t)} <span class="soon">Coming soon</span></h3>${d ? `<p>${esc(d)}</p>` : ""}</div>`).join("");
+draw("videos", VIDEOS); draw("docs", DOCS);
+</script>
+</main>
+<footer id="foot"></footer>

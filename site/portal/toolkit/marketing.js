@@ -269,12 +269,11 @@ ${ending}
 function copyMarketing(){
     const text = document.getElementById("generatedText");
     if(!text.value){
-        alert("Generate the copywriting first.");
+        toast("Generate the copywriting first.");
         return;
     }
     text.select();
-    navigator.clipboard.writeText(text.value);
-    alert("✅ Copywriting copied successfully!");
+    copyText(text.value);
 }
 
 function clearForm(){

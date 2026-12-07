@@ -1,0 +1,76 @@
+# EzySales team site (ezysaless.com)
+# site/ = public files. /portal/* is checked by netlify/edge-functions/portal-guard.js.
+# The team password lives in the Netlify environment variable TEAM_PASSWORD.
+[build]
+  publish = "site"
+  command = "echo no build step"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/login.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+# Old page addresses → new ones
+[[redirects]]
+  from = "/onboarding.html"
+  to = "/portal/onboarding.html"
+  status = 301
+[[redirects]]
+  from = "/week1.html"
+  to = "/portal/onboarding.html"
+  status = 301
+[[redirects]]
+  from = "/weekly.html"
+  to = "/portal/coaching.html"
+  status = 301
+[[redirects]]
+  from = "/training.html"
+  to = "/portal/library.html"
+  status = 301
+[[redirects]]
+  from = "/resources.html"
+  to = "/portal/library.html"
+  status = 301
+[[redirects]]
+  from = "/projects.html"
+  to = "/portal/projects.html"
+  status = 301
+[[redirects]]
+  from = "/project_detail.html"
+  to = "/portal/projects.html"
+  status = 301
+[[redirects]]
+  from = "/calculators.html"
+  to = "/portal/calculators.html"
+  status = 301
+[[redirects]]
+  from = "/calculators-v2/*"
+  to = "/portal/calculators.html"
+  status = 301
+[[redirects]]
+  from = "/sales-toolkit/marketing.html"
+  to = "/portal/toolkit/marketing.html"
+  status = 301
+[[redirects]]
+  from = "/sales-toolkit/*"
+  to = "/portal/toolkit/"
+  status = 301
+[[redirects]]
+  from = "/templates.html"
+  to = "/portal/toolkit/"
+  status = 301
+[[redirects]]
+  from = "/team.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/admin.html"
+  to = "/portal/"
+  status = 301

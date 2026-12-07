@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onboarding · EzySales team</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12355b">
+<link rel="icon" href="/assets/logo-mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800\&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header id="top"></header>
+<script src="/assets/portal.js"></script>
+<main>
+<div class="wrap p-head"><h1>5-week onboarding</h1><p>Work through one week at a time. Your ticks are saved on this phone.</p>
+  <div class="bar"><i id="all"></i></div><p class="msg" id="allTxt"></p></div>
+<div class="wrap p-body" id="weeks"></div>
+<script>
+const WEEKS = [
+  ["Foundations", "Set up your tools, identity and online presence so you can start fast.", [
+    ["Get a business number", "Clients trust RENs who look official. Keep work and personal calls apart."],
+    ["Install WhatsApp Business", "Set quick replies, labels, catalogue, profile photo and working hours."],
+    ["Prepare your social media", "Clean up Facebook, TikTok and Instagram so they are buyer-friendly."],
+    ["Get a professional photo", "Your branding starts with your face. An AI headshot works if you have no studio photo."],
+    ["Create a buyer Google Form", "Collect budget, area, loan status and requirements in one link."],
+    ["Announce yourself", "Post that you are now a REN to reach your first warm leads."]]],
+  ["Projects & copywriting", "Know what you sell and how to write about it.", [
+    ["Learn our projects", "Understand pricing, layouts and loan figures. See the Projects page."],
+    ["Daily posting routine", "Post every day to attract buyers. Same time, every day."],
+    ["Copywriting basics", "Simple structures for captions that sell. Try the Copywriting generator."]]],
+  ["Leads & follow-up", "Turn enquiries into conversations.", [
+    ["Follow-up system", "When to message, what to say and how to track it. See the Scripts page."],
+    ["Finding buyers", "Low-cost ways to find buyers every week."]]],
+  ["Appointments & presentation", "Meet clients and earn their trust.", [
+    ["Appointment skills", "How to talk, build trust and qualify clients."],
+    ["Presentation skills", "Pitch frameworks for projects and subsale."]]],
+  ["Closing", "Handle objections and get the commitment.", [
+    ["Closing techniques", "Handle objections and secure the booking."],
+    ["Buyer behaviour", "How a RM300k buyer thinks differently from a RM500k buyer."]]],
+];
+const KEY = "ezy-onboarding";
+const done = JSON.parse(localStorage.getItem(KEY) || "{}");
+const total = WEEKS.reduce((n, w) => n + w[2].length, 0);
+const draw = () => {
+  document.getElementById("weeks").innerHTML = WEEKS.map(([t, d, tasks], w) => {
+    const n = tasks.filter((_, i) => done[w + "-" + i]).length;
+    return `<details class="week"${w === firstOpen() ? " open" : ""}><summary><span class="n">${w + 1}</span><span>Week ${w + 1} · ${esc(t)}<small>${n} of ${tasks.length} done</small></span></summary>
+      <div class="in"><p style="color:var(--soft)">${esc(d)}</p>${tasks.map(([a, b], i) => `<label class="task"><input type="checkbox" data-k="${w}-${i}"${done[w + "-" + i] ? " checked" : ""}><span><b>${esc(a)}</b><span>${esc(b)}</span></span></label>`).join("")}</div></details>`;
+  }).join("");
+  progress();
+};
+const firstOpen = () => WEEKS.findIndex((w, i) => w[2].some((_, j) => !done[i + "-" + j]));
+const progress = () => {
+  const n = Object.values(done).filter(Boolean).length;
+  document.getElementById("all").style.width = (n / total * 100) + "%";
+  document.getElementById("allTxt").textContent = `${n} of ${total} steps done`;
+};
+document.getElementById("weeks").onchange = e => {
+  const k = e.target.dataset.k; if (!k) return;
+  done[k] = e.target.checked; localStorage.setItem(KEY, JSON.stringify(done));
+  const w = +k.split("-")[0], tasks = WEEKS[w][2];
+  e.target.closest("details").querySelector("small").textContent = `${tasks.filter((_, i) => done[w + "-" + i]).length} of ${tasks.length} done`;
+  progress();
+};
+draw();
+</script>
+</main>
+<footer id="foot"></footer>

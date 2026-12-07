@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculators · EzySales team</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12355b">
+<link rel="icon" href="/assets/logo-mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800\&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header id="top"></header>
+<script src="/assets/portal.js"></script>
+<main>
+<div class="wrap p-head"><h1>Calculators</h1><p>Quick estimates to use with clients. The bank decides the final amount.</p></div>
+<div class="wrap p-body">
+    <div class="tabs" id="tabs"><button class="on" data-t="dsr">DSR</button><button data-t="home">Home loan</button><button data-t="roi">ROI</button><button data-t="seller">Seller</button></div>
+
+    <div class="tab on panel" data-tab="dsr">
+      <div class="fields">
+        <div><label for="dInc">Monthly income (RM)</label><input id="dInc" type="number" inputmode="numeric" placeholder="e.g. 3000"></div>
+        <div><label for="dCom">Existing commitments (RM)</label><input id="dCom" type="number" inputmode="numeric" placeholder="e.g. 1000 (0 if none)"></div>
+      </div>
+      <div class="res" id="dRes"><div class="big">Enter your income</div><div class="note">DSR = your monthly loan repayments ÷ income. Estimated at 65–70% DSR.</div></div>
+    </div>
+
+    <div class="tab panel" data-tab="home">
+      <div class="fields">
+        <div><label for="hLoan">Loan amount (RM)</label><input id="hLoan" type="number" inputmode="numeric" placeholder="e.g. 400000"></div>
+        <div><label for="hRate">Interest rate (%)</label><input id="hRate" type="number" step="0.05" value="4"></div>
+        <div><label for="hAge">Your age (years)</label><input id="hAge" type="number" inputmode="numeric" placeholder="e.g. 30"></div>
+      </div>
+      <div class="res" id="hRes"><div class="big">—</div><div class="note">Tenure is up to 35 years, ending by age 70.</div></div>
+    </div>
+
+    <div class="tab panel" data-tab="roi">
+      <div class="fields">
+        <div><label for="rPrice">House price (RM)</label><input id="rPrice" type="number" inputmode="numeric" placeholder="e.g. 450000"></div>
+        <div><label for="rRent">Monthly rent you can get (RM)</label><input id="rRent" type="number" inputmode="numeric" placeholder="e.g. 1800"></div>
+        <div><label for="rInst">Loan instalment (RM / month)</label><input id="rInst" type="number" inputmode="numeric" placeholder="e.g. 1700"></div>
+        <div><label for="rFee">Maintenance fee (RM / month)</label><input id="rFee" type="number" inputmode="numeric" value="0"></div>
+        <div><label for="rOther">Other monthly costs (RM)</label><input id="rOther" type="number" inputmode="numeric" value="0"></div>
+      </div>
+      <div class="res" id="rRes"><div class="big">—</div><div class="note">Enter the rent and instalment.</div></div>
+    </div>
+
+    <div class="tab panel" data-tab="seller">
+      <div class="fields">
+        <div><label for="sBuy">Buying price (RM)</label><input id="sBuy" type="number" inputmode="numeric" placeholder="e.g. 400000"></div>
+        <div><label for="sSell">Selling price (RM)</label><input id="sSell" type="number" inputmode="numeric" placeholder="e.g. 500000"></div>
+        <div><label for="sLoan">Current loan balance (RM)</label><input id="sLoan" type="number" inputmode="numeric" placeholder="e.g. 300000"></div>
+        <div><label for="sYrs">RPGT: years owned</label><select id="sYrs"><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="4">4 years</option><option value="5">5 years</option><option value="6" selected>More than 5 years (no RPGT)</option></select></div>
+        <div><label for="sLaw">Who uses lawyer?</label><select id="sLaw"><option value="buyer">Using buyer's lawyer</option><option value="own">Using own lawyer</option></select></div>
+        <div><label for="sPen">Bank penalty (%) <span>if under lock-in</span></label><input id="sPen" type="number" step="0.1" inputmode="decimal" placeholder="e.g. 0.5"></div>
+      </div>
+      <div class="res" id="sRes"><div class="big">—</div><div class="note">Enter buying and selling price.</div></div>
+    </div>
+  </section>
+
+  <!-- 2. HOUSES -->
+  <section class="page" id="houses"></div>
+<script>
+const AGENT_FEE = 3.24;        // seller: agent fee % (3% + 8% SST)
+const BUYER_LAWYER_FEE = 3000; // seller: cost when using buyer's lawyer (RM)
+const DSR_LOW = 65, DSR_HIGH = 70;
+const $ = id => document.getElementById(id);
+const rm = n => "RM " + Math.round(n).toLocaleString("en-MY");
+const num = id => parseFloat(String($(id).value).replace(/[^\d.]/g, "")) || 0;
+const tabs = $("tabs");
+const openTab = t => { [...tabs.children].forEach(b => b.classList.toggle("on", b.dataset.t === t)); document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x.dataset.tab === t)); history.replaceState(null, "", "#" + t); };
+tabs.onclick = e => { const b = e.target.closest("button"); if (b) openTab(b.dataset.t); };
+if (document.querySelector(`[data-tab="${location.hash.slice(1)}"]`)) openTab(location.hash.slice(1));
+/* ---------- calculators ---------- */
+const pmt = (P, ratePct, yrs) => { const r = ratePct / 100 / 12, n = yrs * 12; return r ? P * r / (1 - Math.pow(1 + r, -n)) : P / n; };
+const pv = (M, ratePct, yrs) => { const r = ratePct / 100 / 12, n = yrs * 12; return r ? M * (1 - Math.pow(1 + r, -n)) / r : M * n; };
+const out = (id, cls, big, note, table) => { const el = $(id); el.className = "res " + (cls || ""); el.innerHTML = `<div class="big">${big}</div>${note ? `<div class="note">${note}</div>` : ""}${table ? `<table>${table}</table>` : ""}`; };
+const rows = r => r.map(([a, b, sum]) => `<tr${sum ? ' class="sum"' : ""}><td>${a}</td><td>${b}</td></tr>`).join("");
+
+// DSR
+const dsr = () => {
+  const inc = num("dInc"), com = num("dCom");
+  if (!inc) return out("dRes", "", "Enter your income", "DSR = your monthly loan repayments ÷ income. Estimated at 65–70% DSR.");
+  const cur = com / inc * 100;
+  const roomLo = Math.max(0, inc * DSR_LOW / 100 - com), roomHi = inc * DSR_HIGH / 100 - com;
+  const [cls, msg] = cur <= 30 ? ["good", "Very strong chance for loan approval."] : cur <= 50 ? ["", "May require supporting documents or higher salary."] : cur <= DSR_HIGH ? ["bad", "Approval is tough. Try reducing commitments."] : ["bad", "DSR too high. Bank will not approve."];
+  const r10k = n => Math.round(n / 1e4) * 1e4;
+  const range = (a, b) => a <= 0 ? "Up to " + rm(b) : a === b ? rm(a) : rm(a) + " – " + rm(b);
+  const cta = "";
+  if (roomHi <= 0) { out("dRes", "bad", `Current DSR ${cur.toFixed(0)}%`, msg + ""); $("dRes").insertAdjacentHTML("beforeend", cta); return; }
+  const pLo = r10k(pv(roomLo, 4, 35) / .9), pHi = r10k(pv(roomHi, 4, 35) / .9);
+  out("dRes", cls, `Current DSR ${cur.toFixed(0)}%`, msg, rows([["Max monthly repayment", range(roomLo, roomHi)], ["You may be able to buy around", range(pLo, pHi), 1]]));
+  $("dRes").insertAdjacentHTML("beforeend", `<div class="note">Rough estimate at 65–70% DSR, 4% interest, 35 years, 90% loan.</div>` + cta);
+};
+["dInc", "dCom"].forEach(id => $(id).oninput = dsr);
+
+// Home loan (tenure to age 70, max 35 years)
+const home = () => {
+  const loan = num("hLoan"), age = num("hAge");
+  if (!loan || !age) return out("hRes", "", "—", "Tenure is up to 35 years, ending by age 70.");
+  if (age >= 70) return out("hRes", "bad", "Not possible", "❌ Loan cannot be taken because age has reached 70.");
+  const yrs = Math.min(35, 70 - age), m = pmt(loan, num("hRate") || 4, yrs);
+  out("hRes", "", rm(m) + " / month", "", rows([["Loan tenure", yrs + " years"], ["Monthly instalment", rm(m), 1], ["Net income needed (about)", rm(m / .6)]]));
+};
+["hLoan", "hRate", "hAge"].forEach(id => $(id).oninput = home);
+
+// ROI
+const roi = () => {
+  const rent = num("rRent"), inst = num("rInst");
+  if (!rent || !inst) return out("rRes", "", "—", "Enter the rent and instalment.");
+  const cost = inst + num("rFee") + num("rOther"), net = rent - cost, pct = net / rent, price = num("rPrice");
+  const [cls, msg] = pct >= .2 ? ["good", "Very strong monthly profit. Very good for investment."] : pct >= .1 ? ["good", "Monthly profit is high and stable. Good choice."] : pct >= .05 ? ["good", "Good profit. Worth considering."] : pct >= 0 ? ["", "Small monthly profit. Can take if location is good."] : pct > -.1 ? ["bad", "Small monthly loss. Better think first."] : pct > -.25 ? ["bad", "You will lose money every month. Not recommended."] : ["bad", "DON'T TAKE: high monthly loss."];
+  out("rRes", cls, (net >= 0 ? "+" : "−") + rm(Math.abs(net)) + " / month", msg, rows([
+    ["Annual rent", rm(rent * 12)], ["Annual instalment", rm(inst * 12)], ["Annual maintenance + other", rm((num("rFee") + num("rOther")) * 12)],
+    ["Net yearly", (net >= 0 ? "" : "−") + rm(Math.abs(net * 12)), 1], ...(price ? [["Rental yield (gross)", (rent * 12 / price * 100).toFixed(1) + "%"]] : [])]));
+};
+["rPrice", "rRent", "rInst", "rFee", "rOther"].forEach(id => $(id).oninput = roi);
+
+// Malaysian scales: stamp duty (MOT) and lawyer fee scale
+const mot = p => Math.min(p, 1e5) * .01 + Math.max(0, Math.min(p, 5e5) - 1e5) * .02 + Math.max(0, Math.min(p, 1e6) - 5e5) * .03 + Math.max(0, p - 1e6) * .04;
+const legal = p => Math.max(500, Math.min(p, 5e5) * .0125 + Math.max(0, Math.min(p, 1e6) - 5e5) * .01 + Math.max(0, Math.min(p, 3e6) - 1e6) * .009);
+
+// Seller
+const seller = () => {
+  const buy = num("sBuy"), sell = num("sSell");
+  if (!sell) return out("sRes", "", "—", "Enter buying and selling price.");
+  const loan = num("sLoan"), yrs = +$("sYrs").value, own = $("sLaw").value === "own";
+  const agent = sell * AGENT_FEE / 100, lawyer = own ? legal(sell) : BUYER_LAWYER_FEE, disb = own ? 1000 : 0;
+  const gross = buy ? sell - buy : 0;
+  const gain = Math.max(0, gross - agent - lawyer - disb);
+  const rate = { 1: .3, 2: .3, 3: .3, 4: .2, 5: .15, 6: 0 }[yrs];
+  const rpgt = buy ? Math.max(0, gain - Math.max(1e4, gain * .1)) * rate : 0;
+  const pen = loan * num("sPen") / 100;
+  const total = agent + lawyer + disb + rpgt + pen, net = sell - total - loan;
+  out("sRes", net < 0 ? "bad" : "good", "Net cash " + (net < 0 ? "−" : "") + rm(Math.abs(net)), buy ? `Gross profit ${rm(gross)}` : "Add the buying price to include RPGT.", rows([
+    ["Agent fee (3% + 8% SST = 3.24%)", rm(agent)], ["Lawyer fee" + (own ? "" : " (buyer's lawyer)"), rm(lawyer)], ["Disbursement", rm(disb)],
+    ["RPGT" + (rate ? ` (${rate * 100}%)` : " (none)"), rm(rpgt)], ["Bank penalty", rm(pen)], ["Loan balance to settle", rm(loan)], ["Net cash received", (net < 0 ? "−" : "") + rm(Math.abs(net)), 1]]));
+};
+["sBuy", "sSell", "sLoan", "sYrs", "sLaw", "sPen"].forEach(id => $(id).oninput = $(id).onchange = seller);</script>
+</main>
+<footer id="foot"></footer>

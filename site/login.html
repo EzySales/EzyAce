@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team login · EzySales</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12355b">
+<link rel="icon" href="/assets/logo-mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+body{min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,var(--brand),var(--brand2));padding:20px}
+.form{width:min(420px,100%);text-align:center}
+.form img{height:64px;width:auto;margin:0 auto 14px;background:var(--brand);border-radius:14px;padding:8px}
+.form h1{font-size:26px}
+.form p{color:var(--soft)}
+.form input{text-align:center;margin:8px 0 14px}
+.back{display:inline-block;margin-top:16px;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<form class="form" id="f">
+  <img src="/assets/ezysales-shield-white.png" alt="EzySales">
+  <h1>Team portal</h1>
+  <p>For EzySales team members. Ask your leader for the team password.</p>
+  <label for="pw">Team password</label>
+  <input id="pw" type="password" autocomplete="current-password" required autofocus>
+  <button class="btn acc full" id="go">Sign in</button>
+  <p class="msg" id="msg" role="status"></p>
+  <a class="back" href="/">← Back to EzySales</a>
+</form>
+<script>
+const f = document.getElementById("f"), msg = document.getElementById("msg"), go = document.getElementById("go");
+const next = new URLSearchParams(location.search).get("next");
+const dest = next && /^\/portal(\/|$)/.test(next) ? next : "/portal/";
+f.onsubmit = async e => {
+  e.preventDefault();
+  go.disabled = true; msg.className = "msg"; msg.textContent = "Checking…";
+  try {
+    const r = await fetch("/api/team-login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: document.getElementById("pw").value }) });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) { location.href = dest; return; }
+    msg.className = "msg err"; msg.textContent = d.error || "Could not sign in.";
+  } catch { msg.className = "msg err"; msg.textContent = "No connection. Try again."; }
+  go.disabled = false;
+};
+</script>
+</body>
+</html>

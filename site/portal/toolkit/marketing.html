@@ -1,42 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Marketing Generator | EzySales Academy</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="style.css">
-
-</head>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copywriting generator · EzySales team</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12355b">
+<link rel="icon" href="/assets/logo-mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800\&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>.mk{margin-bottom:16px}.mk h2{font-size:19px;margin-bottom:14px}.property-grid,.style-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.property-card,.style-card{border:2px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;font-size:26px;background:var(--bg);transition:border-color .15s}.property-card span{display:block;font-size:15px;font-weight:700;margin-top:4px}.style-card h3{font-size:15px;margin:6px 0 2px}.style-card p{font-size:13px;color:var(--soft);margin:0}.property-card.active,.style-card.active{border-color:var(--accent);background:#fff5f2}.form-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.form-grid textarea,.form-grid .full{grid-column:1/-1}.mk .hidden,.hidden{display:none!important}.checkbox-group{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.checkbox-item{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:500;cursor:pointer}.checkbox-item input{width:18px;height:18px;min-height:0;accent-color:var(--brand)}#generateBtn,#copyBtn,#clearBtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:999px;border:0;font-weight:700;cursor:pointer;background:var(--brand);color:#fff}#generateBtn{background:var(--accent);width:100%}#clearBtn{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.output-box textarea{min-height:320px;font-size:15px;line-height:1.6}.action-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}</style></head>
 <body>
+<header id="top"></header>
+<script src="/assets/portal.js"></script>
+<main>
+<div class="wrap p-head"><h1>Copywriting generator</h1><p>Write a property post in 30 seconds. Pick the type, fill in what you know, choose a style.</p></div><div class="wrap p-body">
 
-<div class="container">
 
-<div class="hero">
-
-<div class="hero-icon">
-📢
-</div>
-
-<h1>Marketing Generator</h1>
-
-<p>
-Create professional property copywriting in less than 30 seconds.
-</p>
-
-</div>
-
-<!-- PROPERTY TYPES -->
-
-<div class="card">
+<div class="panel mk">
 
 <h2>Step 1 • Choose Property Type</h2>
 
@@ -73,7 +54,7 @@ Create professional property copywriting in less than 30 seconds.
 
 <!-- PROPERTY DETAILS -->
 
-<div class="card">
+<div class="panel mk">
 
 <h2>Step 2 • Property Details</h2>
 
@@ -83,52 +64,52 @@ Create professional property copywriting in less than 30 seconds.
 <div class="form-grid">
 
 <div>
-<label>Project Name</label>
+<label for="apt_project">Project Name</label>
 <input type="text" id="apt_project" placeholder="e.g. Bukit Sentosa Residence">
 </div>
 
 <div>
-<label>Location / Address</label>
+<label for="apt_location">Location / Address</label>
 <input type="text" id="apt_location" placeholder="e.g. Rawang">
 </div>
 
 <div>
-<label>Price (RM)</label>
+<label for="apt_price">Price (RM)</label>
 <input type="number" id="apt_price">
 </div>
 
 <div>
-<label>Price per sqft (RM)</label>
+<label for="apt_pricepsf">Price per sqft (RM)</label>
 <input type="number" id="apt_pricepsf" placeholder="auto-calculated">
 </div>
 
 <div>
-<label>Bedrooms</label>
+<label for="apt_bedroom">Bedrooms</label>
 <input type="number" id="apt_bedroom">
 </div>
 
 <div>
-<label>Bathrooms</label>
+<label for="apt_bathroom">Bathrooms</label>
 <input type="number" id="apt_bathroom">
 </div>
 
 <div>
-<label>Built-up size (sqft)</label>
+<label for="apt_builtup">Built-up size (sqft)</label>
 <input type="number" id="apt_builtup">
 </div>
 
 <div>
-<label>Floor Level / Facing Direction</label>
+<label for="apt_floor">Floor Level / Facing Direction</label>
 <input type="text" id="apt_floor" placeholder="e.g. Level 12, facing pool">
 </div>
 
 <div>
-<label>Car Parks</label>
+<label for="apt_parking">Car Parks</label>
 <input type="number" id="apt_parking">
 </div>
 
 <div>
-<label>Tenure</label>
+<label for="apt_tenure">Tenure</label>
 <select id="apt_tenure">
 <option>Freehold</option>
 <option>Leasehold</option>
@@ -136,7 +117,7 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Furnishing Status</label>
+<label for="apt_furnishing">Furnishing Status</label>
 <select id="apt_furnishing">
 <option>Bare</option>
 <option>Partially Furnished</option>
@@ -145,12 +126,12 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Maintenance Fee</label>
+<label for="apt_maintenance">Maintenance Fee</label>
 <input type="text" id="apt_maintenance" placeholder="e.g. RM0.35 psf or RM250/month">
 </div>
 
 <div>
-<label>Developer Name (if new project)</label>
+<label for="apt_developer">Developer Name (if new project)</label>
 <input type="text" id="apt_developer" placeholder="e.g. IOI Properties">
 </div>
 
@@ -172,13 +153,13 @@ Create professional property copywriting in less than 30 seconds.
 
 <div class="form-grid" style="margin-top:18px">
 <div>
-<label>Nearby Amenities (schools, malls, highways, MRT/LRT)</label>
+<label for="apt_nearby">Nearby Amenities (schools, malls, highways, MRT/LRT)</label>
 <input type="text" id="apt_nearby" placeholder="e.g. IOI Mall, SJKC, LATAR Highway">
 </div>
 </div>
 
 <div style="margin-top:18px">
-<label>Special Features</label>
+<label for="apt_features">Special Features</label>
 <textarea id="apt_features" rows="3" placeholder="e.g. Renovated, corner unit, dual key"></textarea>
 </div>
 
@@ -190,12 +171,12 @@ Create professional property copywriting in less than 30 seconds.
 <div class="form-grid">
 
 <div>
-<label>Project Name / Address</label>
+<label for="landed_project">Project Name / Address</label>
 <input type="text" id="landed_project" placeholder="e.g. Taman Sentosa Jaya">
 </div>
 
 <div>
-<label>House Type</label>
+<label for="landed_housetype">House Type</label>
 <select id="landed_housetype">
 <option>1-Storey Terrace</option>
 <option>2-Storey Terrace</option>
@@ -207,37 +188,37 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Price (RM)</label>
+<label for="landed_price">Price (RM)</label>
 <input type="number" id="landed_price">
 </div>
 
 <div>
-<label>Bedrooms</label>
+<label for="landed_bedroom">Bedrooms</label>
 <input type="number" id="landed_bedroom">
 </div>
 
 <div>
-<label>Bathrooms</label>
+<label for="landed_bathroom">Bathrooms</label>
 <input type="number" id="landed_bathroom">
 </div>
 
 <div>
-<label>Land Size</label>
+<label for="landed_landsize">Land Size</label>
 <input type="text" id="landed_landsize" placeholder="e.g. 22 x 75">
 </div>
 
 <div>
-<label>Built-up Size (sqft)</label>
+<label for="landed_builtup">Built-up Size (sqft)</label>
 <input type="number" id="landed_builtup">
 </div>
 
 <div>
-<label>Car Parks (porch capacity)</label>
+<label for="landed_parking">Car Parks (porch capacity)</label>
 <input type="number" id="landed_parking">
 </div>
 
 <div>
-<label>Tenure</label>
+<label for="landed_tenure">Tenure</label>
 <select id="landed_tenure">
 <option>Freehold</option>
 <option>Leasehold</option>
@@ -245,7 +226,7 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Renovation Status</label>
+<label for="landed_renovation">Renovation Status</label>
 <select id="landed_renovation">
 <option>Original Condition</option>
 <option>Partially Renovated</option>
@@ -255,12 +236,12 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Facing Direction</label>
+<label for="landed_facing">Facing Direction</label>
 <input type="text" id="landed_facing" placeholder="e.g. North-East">
 </div>
 
 <div>
-<label>Lot Type</label>
+<label for="landed_lottype">Lot Type</label>
 <select id="landed_lottype">
 <option>Intermediate</option>
 <option>Corner Lot</option>
@@ -269,7 +250,7 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Gated & Guarded</label>
+<label for="landed_gated">Gated & Guarded</label>
 <select id="landed_gated">
 <option>Yes</option>
 <option>No</option>
@@ -277,14 +258,14 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Nearby Amenities</label>
+<label for="landed_nearby">Nearby Amenities</label>
 <input type="text" id="landed_nearby" placeholder="e.g. IOI Mall, SJKC, LATAR Highway">
 </div>
 
 </div>
 
 <div style="margin-top:18px">
-<label>Special Features</label>
+<label for="landed_features">Special Features</label>
 <textarea id="landed_features" rows="3" placeholder="e.g. Extended kitchen, private garden"></textarea>
 </div>
 
@@ -296,17 +277,17 @@ Create professional property copywriting in less than 30 seconds.
 <div class="form-grid">
 
 <div>
-<label>Project Name / Address</label>
+<label for="shop_project">Project Name / Address</label>
 <input type="text" id="shop_project" placeholder="e.g. Jalan Besar Shoplot">
 </div>
 
 <div>
-<label>Price (RM) or Rental (RM/month)</label>
+<label for="shop_price">Price (RM) or Rental (RM/month)</label>
 <input type="text" id="shop_price">
 </div>
 
 <div>
-<label>Number of Storeys</label>
+<label for="shop_storeys">Number of Storeys</label>
 <select id="shop_storeys">
 <option>1-Storey</option>
 <option>2-Storey</option>
@@ -315,22 +296,22 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Built-up / Land Size</label>
+<label for="shop_size">Built-up / Land Size</label>
 <input type="text" id="shop_size" placeholder="e.g. 20 x 70, 2,200 sqft">
 </div>
 
 <div>
-<label>Frontage Width</label>
+<label for="shop_frontage">Frontage Width</label>
 <input type="text" id="shop_frontage" placeholder="e.g. 20ft">
 </div>
 
 <div>
-<label>Car Parks / Parking Availability</label>
+<label for="shop_parking">Car Parks / Parking Availability</label>
 <input type="text" id="shop_parking" placeholder="e.g. 4 open lots + roadside">
 </div>
 
 <div>
-<label>Tenure</label>
+<label for="shop_tenure">Tenure</label>
 <select id="shop_tenure">
 <option>Freehold</option>
 <option>Leasehold</option>
@@ -338,7 +319,7 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Current Use / Zoning</label>
+<label for="shop_zoning">Current Use / Zoning</label>
 <select id="shop_zoning">
 <option>Retail</option>
 <option>F&B</option>
@@ -348,7 +329,7 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Tenanted Status</label>
+<label for="shop_tenanted">Tenanted Status</label>
 <select id="shop_tenanted">
 <option>Vacant</option>
 <option>Tenanted</option>
@@ -356,7 +337,7 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Renovation / Condition</label>
+<label for="shop_condition">Renovation / Condition</label>
 <select id="shop_condition">
 <option>Bare Unit</option>
 <option>Fitted</option>
@@ -365,7 +346,7 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Footfall / Location Type</label>
+<label for="shop_location_type">Footfall / Location Type</label>
 <select id="shop_location_type">
 <option>Corner Lot</option>
 <option>Main Road Facing</option>
@@ -374,7 +355,7 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Nearby Amenities / Anchor Tenants</label>
+<label for="shop_nearby">Nearby Amenities / Anchor Tenants</label>
 <input type="text" id="shop_nearby" placeholder="e.g. Near AEON, main road">
 </div>
 
@@ -382,11 +363,11 @@ Create professional property copywriting in less than 30 seconds.
 
 <div class="form-grid hidden" id="shop-tenanted-wrap" style="margin-top:18px">
 <div>
-<label>Monthly Rental Income (RM)</label>
+<label for="shop_rentalincome">Monthly Rental Income (RM)</label>
 <input type="number" id="shop_rentalincome">
 </div>
 <div>
-<label>Lease Expiry</label>
+<label for="shop_leaseexpiry">Lease Expiry</label>
 <input type="text" id="shop_leaseexpiry" placeholder="e.g. Dec 2026">
 </div>
 </div>
@@ -399,22 +380,22 @@ Create professional property copywriting in less than 30 seconds.
 <div class="form-grid">
 
 <div>
-<label>Location / Lot Number</label>
+<label for="land_location">Location / Lot Number</label>
 <input type="text" id="land_location" placeholder="e.g. Lot 1234, Rawang">
 </div>
 
 <div>
-<label>Price (RM) or Price per sqft/acre</label>
+<label for="land_price">Price (RM) or Price per sqft/acre</label>
 <input type="text" id="land_price">
 </div>
 
 <div>
-<label>Land Size</label>
+<label for="land_size">Land Size</label>
 <input type="number" id="land_size">
 </div>
 
 <div>
-<label>Size Unit</label>
+<label for="land_sizeunit">Size Unit</label>
 <select id="land_sizeunit">
 <option>sqft</option>
 <option>acres</option>
@@ -423,7 +404,7 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Land Title Type</label>
+<label for="land_tenure">Land Title Type</label>
 <select id="land_tenure">
 <option>Freehold</option>
 <option>Leasehold</option>
@@ -431,12 +412,12 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div id="land-lease-years-wrap" class="hidden">
-<label>Leasehold Years Remaining</label>
+<label for="land_leaseyears">Leasehold Years Remaining</label>
 <input type="number" id="land_leaseyears">
 </div>
 
 <div>
-<label>Land Category</label>
+<label for="land_category">Land Category</label>
 <select id="land_category">
 <option>Residential</option>
 <option>Agricultural</option>
@@ -446,7 +427,7 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Topography</label>
+<label for="land_topography">Topography</label>
 <select id="land_topography">
 <option>Flat</option>
 <option>Hillside</option>
@@ -455,7 +436,7 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Road Access</label>
+<label for="land_roadaccess">Road Access</label>
 <select id="land_roadaccess">
 <option>Paved Road Access</option>
 <option>Requires Access Road</option>
@@ -463,12 +444,12 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Zoning / Conversion Potential</label>
+<label for="land_zoning">Zoning / Conversion Potential</label>
 <input type="text" id="land_zoning" placeholder="e.g. Can be converted to commercial">
 </div>
 
 <div>
-<label>Nearby Landmarks / Access Points</label>
+<label for="land_nearby">Nearby Landmarks / Access Points</label>
 <input type="text" id="land_nearby" placeholder="e.g. 5 min to LATAR Highway">
 </div>
 
@@ -491,47 +472,47 @@ Create professional property copywriting in less than 30 seconds.
 <div class="form-grid">
 
 <div>
-<label>Project Name / Address</label>
+<label for="factory_project">Project Name / Address</label>
 <input type="text" id="factory_project">
 </div>
 
 <div>
-<label>Price (RM) or Rental (RM/month)</label>
+<label for="factory_price">Price (RM) or Rental (RM/month)</label>
 <input type="text" id="factory_price">
 </div>
 
 <div>
-<label>Built-up / Land Size</label>
+<label for="factory_size">Built-up / Land Size</label>
 <input type="text" id="factory_size" placeholder="e.g. 40,000 sqft built-up">
 </div>
 
 <div>
-<label>Ceiling Height</label>
+<label for="factory_ceiling">Ceiling Height</label>
 <input type="text" id="factory_ceiling" placeholder="e.g. 12m">
 </div>
 
 <div>
-<label>Floor Loading Capacity</label>
+<label for="factory_loading">Floor Loading Capacity</label>
 <input type="text" id="factory_loading" placeholder="e.g. 5 tonnes/sqm">
 </div>
 
 <div>
-<label>Loading Bay / Container Access</label>
+<label for="factory_loadingbay">Loading Bay / Container Access</label>
 <input type="text" id="factory_loadingbay" placeholder="e.g. 3 loading bays, container accessible">
 </div>
 
 <div>
-<label>Power Supply</label>
+<label for="factory_power">Power Supply</label>
 <input type="text" id="factory_power" placeholder="e.g. 3-phase, 200 amp">
 </div>
 
 <div>
-<label>Office Space Included (sqft)</label>
+<label for="factory_office">Office Space Included (sqft)</label>
 <input type="text" id="factory_office">
 </div>
 
 <div>
-<label>Tenure</label>
+<label for="factory_tenure">Tenure</label>
 <select id="factory_tenure">
 <option>Freehold</option>
 <option>Leasehold</option>
@@ -539,7 +520,7 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Zoning</label>
+<label for="factory_zoning">Zoning</label>
 <select id="factory_zoning">
 <option>Light Industrial</option>
 <option>Medium Industrial</option>
@@ -548,12 +529,12 @@ Create professional property copywriting in less than 30 seconds.
 </div>
 
 <div>
-<label>Water / Effluent Discharge System</label>
+<label for="factory_water">Water / Effluent Discharge System</label>
 <input type="text" id="factory_water" placeholder="e.g. Available, IWK connected">
 </div>
 
 <div>
-<label>Nearby Highways / Ports</label>
+<label for="factory_nearby">Nearby Highways / Ports</label>
 <input type="text" id="factory_nearby" placeholder="e.g. 5 min to NKVE, Port Klang 30km">
 </div>
 
@@ -563,7 +544,7 @@ Create professional property copywriting in less than 30 seconds.
 
 </div>
 
-<div class="card">
+<div class="panel mk">
 
 <h2>Step 3 • Choose Marketing Style</h2>
 
@@ -603,7 +584,7 @@ Create professional property copywriting in less than 30 seconds.
 
 </div>
 
-<div class="card">
+<div class="panel mk">
 
 <h2>Step 4 • Generate</h2>
 
@@ -611,7 +592,7 @@ Create professional property copywriting in less than 30 seconds.
 
 </div>
 
-<div class="card">
+<div class="panel mk">
 
 <h2>Generated Copywriting</h2>
 
@@ -626,15 +607,6 @@ Create professional property copywriting in less than 30 seconds.
 
 </div>
 
-<div style="text-align:center;margin:40px 0;display:flex;gap:20px;justify-content:center;flex-wrap:wrap;">
-<a href="index.html" class="back-link">← Back to Sales Toolkit</a>
-<a href="../index.html" class="back-link">🏠 Main Menu</a>
-</div>
-
-</div>
-
-<script src="marketing.js"></script>
-
-</body>
-
-</html>
+</div><script src="/portal/toolkit/marketing.js"></script>
+</main>
+<footer id="foot"></footer>

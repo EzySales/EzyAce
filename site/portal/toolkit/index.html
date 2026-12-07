@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scripts · EzySales team</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12355b">
+<link rel="icon" href="/assets/logo-mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800\&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header id="top"></header>
+<script src="/assets/portal.js"></script>
+<main>
+<div class="wrap p-head"><h1>Scripts &amp; checklists</h1><p>Copy, fill in the [brackets], send. Change the words to sound like you.</p></div>
+<div class="wrap p-body">
+  <div class="tabs" id="tabs"><button class="on" data-t="owner">🏡 Owners</button><button data-t="buyer">👨‍👩‍👧 Buyers</button><button data-t="information">📄 Checklists</button></div>
+  <div id="list"></div>
+</div>
+<script src="/portal/toolkit/templates-data.js"></script>
+<script>
+const show = t => {
+  const d = TEMPLATES[t];
+  [...document.getElementById("tabs").children].forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.getElementById("list").innerHTML =
+    (d.tips.length ? `<div class="box" style="margin-bottom:16px"><h3>💡 Tone tips</h3><ul class="ticks">${d.tips.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "") +
+    d.cards.map((c, i) => `<div class="tpl"><div class="th"><h3>${i + 1}. ${esc(c.t)}</h3>${c.b ? `<span class="badge ${c.w}">${esc(c.b)}</span>` : ""}</div>
+      <pre>${esc(c.x)}</pre>${c.n ? `<p class="note">${esc(c.n)}</p>` : ""}<button class="btn sm" data-c="${i}">📋 Copy</button></div>`).join("");
+  document.getElementById("list").onclick = e => { const b = e.target.closest("[data-c]"); if (b) copyText(d.cards[b.dataset.c].x); };
+  history.replaceState(null, "", "#" + t);
+};
+document.getElementById("tabs").onclick = e => { const b = e.target.closest("button"); if (b) show(b.dataset.t); };
+show(TEMPLATES[location.hash.slice(1)] ? location.hash.slice(1) : "owner");
+</script>
+</main>
+<footer id="foot"></footer>
