@@ -9,6 +9,7 @@
     ["/portal/calculators.html", "Calculators"],
     ["/portal/projects.html", "Projects"],
     ["/portal/library.html", "Library"],
+    ["https://ezysales.site/", "Listings ↗"],
   ];
   const here = location.pathname.replace(/index\.html$/, "");
   const top = document.getElementById("top");
@@ -17,7 +18,7 @@
     top.innerHTML = `<div class="wrap">
       <a class="brand" href="/portal/"><img src="/assets/ezysales-shield-white.png" alt=""><span>EzySales<small>Academy</small></span></a>
       <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
-      <nav class="nav">${NAV.map(([h, t]) => `<a href="${h}"${h === here ? ' class="on" aria-current="page"' : ""}>${t}</a>`).join("")}</nav></div>`;
+      <nav class="nav">${NAV.map(([h, t]) => `<a href="${h}"${h === here ? ' class="on" aria-current="page"' : ""}${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`).join("")}</nav></div>`;
     const b = top.querySelector(".menu-btn"), n = top.querySelector(".nav");
     b.onclick = () => b.setAttribute("aria-expanded", n.classList.toggle("open"));
   }
