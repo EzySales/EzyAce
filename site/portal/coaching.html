@@ -14,24 +14,41 @@
 <header id="top"></header>
 <script src="/assets/portal.js"></script>
 <main>
-<div class="wrap p-head"><h1>Weekly coaching</h1><p>Stay consistent. Hit these every week and the closings follow.</p></div>
+<div class="wrap p-head"><h1>Weekly coaching</h1><p>Stay consistent. Hit these every week and the closings follow.</p>
+  <button class="btn present" id="presentAll">▶ Present</button></div>
 <div class="wrap p-body">
   <h2 style="font-size:22px">Weekly targets</h2>
-  <div class="kpis">
-    <div class="kpi"><b>2</b><span>New listings</span></div>
-    <div class="kpi"><b>15</b><span>Leads</span></div>
-    <div class="kpi"><b>6</b><span>Viewings</span></div>
-    <div class="kpi"><b>1</b><span>Closing</span></div>
-  </div>
+  <div class="kpis" id="kpis"></div>
   <h2 style="font-size:22px;margin-top:40px">Weekly rhythm</h2>
-  <div class="grid">
-    <div class="box"><div class="ic">📅</div><h3>Monday · Prepare</h3><ul class="ticks"><li>Plan your listings</li><li>Post ads early morning</li><li>Follow up old leads</li></ul></div>
-    <div class="box"><div class="ic">📞</div><h3>Tuesday · Leads</h3><ul class="ticks"><li>Reply leads fast</li><li>Arrange viewings</li><li>Record enquiry notes</li></ul></div>
-    <div class="box"><div class="ic">🏡</div><h3>Wednesday · Viewings</h3><ul class="ticks"><li>Prepare your scripts</li><li>Arrive early</li><li>Send follow-up messages</li></ul></div>
-    <div class="box"><div class="ic">🔥</div><h3>Thursday · Follow up</h3><ul class="ticks"><li>Call warm leads</li><li>Send updated listings</li><li>Handle objections</li></ul></div>
-    <div class="box"><div class="ic">📝</div><h3>Friday · Close</h3><ul class="ticks"><li>Prepare booking forms</li><li>Help with loan submissions</li><li>Update your pipeline</li></ul></div>
-    <div class="box"><div class="ic">🌱</div><h3>Weekend · Grow</h3><ul class="ticks"><li>Learn a new skill</li><li>Join team coaching</li><li>Shoot content</li></ul></div>
-  </div>
+  <div class="grid" id="days"></div>
 </div>
+<script src="/assets/academy.js"></script>
+<script>
+// Built-in copy, used until the Google Sheet can be read.
+let TARGETS = [["2", "New listings"], ["15", "Leads"], ["6", "Viewings"], ["1", "Closing"]];
+let DAYS = [
+  ["📅", "Monday", "Prepare", ["Plan your listings", "Post ads early morning", "Follow up old leads"]],
+  ["📞", "Tuesday", "Leads", ["Reply leads fast", "Arrange viewings", "Record enquiry notes"]],
+  ["🏡", "Wednesday", "Viewings", ["Prepare your scripts", "Arrive early", "Send follow-up messages"]],
+  ["🔥", "Thursday", "Follow up", ["Call warm leads", "Send updated listings", "Handle objections"]],
+  ["📝", "Friday", "Close", ["Prepare booking forms", "Help with loan submissions", "Update your pipeline"]],
+  ["🌱", "Weekend", "Grow", ["Learn a new skill", "Join team coaching", "Shoot content"]],
+];
+const draw = () => {
+  document.getElementById("kpis").innerHTML = TARGETS.map(([n, l]) => `<div class="kpi"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
+  document.getElementById("days").innerHTML = DAYS.map(([i, d, f, tasks]) => `<div class="box"><div class="ic">${esc(i)}</div><h3>${esc(d)}${f ? " · " + esc(f) : ""}</h3><ul class="ticks">${tasks.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+};
+draw();
+document.getElementById("presentAll").onclick = () => present([
+  { icon: "📅", k: "EzySales Academy", t: "Weekly coaching", p: "Stay consistent. Hit these every week and the closings follow." },
+  { k: "Every week", t: "Weekly targets", nums: TARGETS },
+  ...DAYS.map(([i, d, f, tasks]) => ({ icon: i, k: d, t: f || d, list: tasks })),
+]);
+Promise.all([loadTab("Targets"), loadTab("Rhythm")]).then(([t, r]) => {
+  if (t) { const x = t.filter(r => r.number || r.target).map(r => [r.number, r.target]); if (x.length) TARGETS = x; }
+  if (r) { const x = r.filter(r => r.day).map(r => [r.icon || "📌", r.day, r.focus, ["task 1", "task 2", "task 3", "task 4"].map(c => r[c]).filter(Boolean)]); if (x.length) DAYS = x; }
+  if (t || r) draw();
+});
+</script>
 </main>
 <footer id="foot"></footer>
