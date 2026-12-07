@@ -15,7 +15,7 @@
   if (top) {
     top.className = "top";
     top.innerHTML = `<div class="wrap">
-      <a class="brand" href="/portal/"><img src="/assets/ezysales-shield-white.png" alt=""><span>EzySales<small>Team portal</small></span></a>
+      <a class="brand" href="/portal/"><img src="/assets/ezysales-shield-white.png" alt=""><span>EzySales<small>Academy</small></span></a>
       <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
       <nav class="nav">${NAV.map(([h, t]) => `<a href="${h}"${h === here ? ' class="on" aria-current="page"' : ""}>${t}</a>`).join("")}</nav></div>`;
     const b = top.querySelector(".menu-btn"), n = top.querySelector(".nav");
@@ -23,7 +23,7 @@
   }
   document.addEventListener("DOMContentLoaded", () => {
   const foot = document.getElementById("foot");
-  if (foot) foot.innerHTML = `<div class="wrap"><div>© ${new Date().getFullYear()} EzySales · MAXXAN Realty Sdn. Bhd. E (1) 1766/11 · For team members only</div><span><a href="/">Public site →</a> · <a href="/api/team-logout">Sign out</a></span></div>`;
+  if (foot) foot.innerHTML = `<div class="wrap"><div>© ${new Date().getFullYear()} EzySales Academy · For team members only</div></div>`;
   });
 
   window.toast = t => { const d = Object.assign(document.createElement("div"), { className: "toast", textContent: t }); document.body.append(d); setTimeout(() => d.remove(), 1600); };

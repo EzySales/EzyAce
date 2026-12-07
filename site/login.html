@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Team login · EzySales</title>
+<title>Login · EzySales Academy</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#12355b">
 <link rel="icon" href="/assets/logo-mark.svg">
@@ -22,13 +22,12 @@ body{min-height:100vh;display:grid;place-items:center;background:linear-gradient
 <body>
 <form class="form" id="f">
   <img src="/assets/ezysales-shield-white.png" alt="EzySales">
-  <h1>Team portal</h1>
+  <h1>EzySales Academy</h1>
   <p>For EzySales team members. Ask your leader for the team password.</p>
   <label for="pw">Team password</label>
   <input id="pw" type="password" autocomplete="current-password" required autofocus>
   <button class="btn acc full" id="go">Sign in</button>
   <p class="msg" id="msg" role="status"></p>
-  <a class="back" href="/">← Back to EzySales</a>
 </form>
 <script>
 const f = document.getElementById("f"), msg = document.getElementById("msg"), go = document.getElementById("go");

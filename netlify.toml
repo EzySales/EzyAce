@@ -17,6 +17,18 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 
+# The whole site is the team academy: the home page is /portal/
+[[redirects]]
+  from = "/"
+  to = "/portal/"
+  status = 302
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 # Old page addresses → new ones
 [[redirects]]
   from = "/onboarding.html"
@@ -68,7 +80,7 @@
   status = 301
 [[redirects]]
   from = "/team.html"
-  to = "/"
+  to = "/portal/"
   status = 301
 [[redirects]]
   from = "/admin.html"

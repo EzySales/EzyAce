@@ -1,3 +1,2 @@
 User-agent: *
-Disallow: /portal/
-Disallow: /login.html
+Disallow: /
