@@ -3,13 +3,12 @@
   const NAV = [
     ["/portal/", "Home"],
     ["https://ezysales.site/", "Listings ↗"],
+    ["/portal/calculators.html", "Calculators"],
     ["/portal/onboarding.html", "Onboarding"],
     ["/portal/coaching.html", "Coaching"],
     ["/portal/toolkit/", "Scripts"],
     ["/portal/toolkit/marketing.html", "Copywriting"],
-    ["/portal/calculators.html", "Calculators"],
     ["/portal/projects.html", "Projects"],
-    ["/portal/library.html", "Library"],
   ];
   const here = location.pathname.replace(/index\.html$/, "");
   const top = document.getElementById("top");
