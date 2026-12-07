@@ -1,10 +1,10 @@
-// GET /api/academy-sheet?tab=Onboarding|Targets|Rhythm
+// GET /api/academy-sheet?tab=Topics|Targets|Rhythm
 // Reads one tab of the "EzySales Academy – website content" Google Sheet as CSV.
 // The sheet must be shared "Anyone with the link: Viewer" (or published to the web).
 import { COOKIE, checkToken, readCookie } from "../team-token.mjs";
 
 const SHEET_ID = "1Z8LPhnxkdTSxjLqWgKqZyu1gnNajxmXoyIaS6sGJbBg";
-const TABS = ["Onboarding", "Targets", "Rhythm"];
+const TABS = ["Topics", "Targets", "Rhythm"];
 
 export default async req => {
   const pw = Netlify.env.get("TEAM_PASSWORD");
