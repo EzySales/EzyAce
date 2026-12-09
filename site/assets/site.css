@@ -217,3 +217,9 @@ label{font-size:13px;margin-bottom:4px}
   .res td:first-child{flex:1 1 auto}
   .res td:last-child{text-align:right!important;flex:0 1 auto;max-width:60%}
 }
+/* calculator status + next-step advice */
+.res .st{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:6px}
+.st-go{background:#1f9d55;color:#fff}
+.st-check{background:#f6b300;color:#3a2a00}
+.st-stop{background:#d64534;color:#fff}
+.res .tip{margin-top:10px;padding:9px 12px;background:#fff;border-radius:10px;border-left:4px solid var(--brand);font-size:13.5px;line-height:1.45}

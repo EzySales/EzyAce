@@ -75,7 +75,9 @@ if (document.querySelector(`[data-tab="${location.hash.slice(1)}"]`)) openTab(lo
 /* ---------- calculators ---------- */
 const pmt = (P, ratePct, yrs) => { const r = ratePct / 100 / 12, n = yrs * 12; return r ? P * r / (1 - Math.pow(1 + r, -n)) : P / n; };
 const pv = (M, ratePct, yrs) => { const r = ratePct / 100 / 12, n = yrs * 12; return r ? M * (1 - Math.pow(1 + r, -n)) / r : M * n; };
-const out = (id, cls, big, note, table) => { const el = $(id); el.className = "res " + (cls || ""); el.innerHTML = `<div class="big">${big}</div>${note ? `<div class="note">${note}</div>` : ""}${table ? `<table>${table}</table>` : ""}`; };
+// adv = [level ("go" | "check" | "stop"), status label, next-step advice]
+const ICON = { go: "✅", check: "⚠️", stop: "⛔" };
+const out = (id, cls, big, note, table, adv) => { const el = $(id); el.className = "res " + (cls || ""); el.innerHTML = `${adv ? `<div class="st st-${adv[0]}">${ICON[adv[0]]} ${adv[1]}</div>` : ""}<div class="big">${big}</div>${note ? `<div class="note">${note}</div>` : ""}${table ? `<table>${table}</table>` : ""}${adv ? `<div class="tip"><b>Next step:</b> ${adv[2]}</div>` : ""}`; };
 const rows = r => r.map(([a, b, sum]) => `<tr${sum ? ' class="sum"' : ""}><td>${a}</td><td>${b}</td></tr>`).join("");
 
 // DSR
@@ -87,11 +89,15 @@ const dsr = () => {
   const [cls, msg] = cur <= 30 ? ["good", "Very strong chance for loan approval."] : cur <= 50 ? ["", "May require supporting documents or higher salary."] : cur <= DSR_HIGH ? ["bad", "Approval is tough. Try reducing commitments."] : ["bad", "DSR too high. Bank will not approve."];
   const r10k = n => Math.round(n / 1e4) * 1e4;
   const range = (a, b) => a <= 0 ? "Up to " + rm(b) : a === b ? rm(a) : rm(a) + " – " + rm(b);
-  const cta = "";
-  if (roomHi <= 0) { out("dRes", "bad", `Current DSR ${cur.toFixed(0)}%`, msg + ""); $("dRes").insertAdjacentHTML("beforeend", cta); return; }
+  const stop = ["stop", "Not ready to apply", "Clear or reduce commitments first (car loan, credit card, personal loan), or add a joint borrower with income. Then check again."];
+  if (roomHi <= 0) return out("dRes", "bad", `Current DSR ${cur.toFixed(0)}%`, msg, "", stop);
   const pLo = r10k(pv(roomLo, 4, 35) / .9), pHi = r10k(pv(roomHi, 4, 35) / .9);
-  out("dRes", cls, `Current DSR ${cur.toFixed(0)}%`, msg, rows([["Max monthly repayment", range(roomLo, roomHi)], ["You may be able to buy around", range(pLo, pHi), 1]]));
-  $("dRes").insertAdjacentHTML("beforeend", `<div class="note">Rough estimate at 65–70% DSR, 4% interest, 35 years, 90% loan.</div>` + cta);
+  const adv = cur <= 30 ? ["go", "Ready to buy", `Get a loan pre-approval from 2–3 banks, then start viewing houses up to about ${rm(pHi)}.`]
+    : cur <= 50 ? ["check", "Ready, with documents", "Prepare 3–6 months payslips, EA form, KWSP statement and bank statements. A joint loan can raise the budget."]
+    : cur <= DSR_HIGH ? ["check", "Borderline", `Show houses at the lower end (around ${rm(pLo || pHi)}). Settling one small loan or adding a joint borrower will help a lot.`]
+    : stop;
+  out("dRes", cls, `Current DSR ${cur.toFixed(0)}%`, msg, rows([["Max monthly repayment", range(roomLo, roomHi)], ["You may be able to buy around", range(pLo, pHi), 1]]), adv);
+  $("dRes").querySelector(".tip").insertAdjacentHTML("beforebegin", `<div class="note">Rough estimate at 65–70% DSR, 4% interest, 35 years, 90% loan.</div>`);
 };
 ["dInc", "dCom"].forEach(id => $(id).oninput = dsr);
 
@@ -99,9 +105,12 @@ const dsr = () => {
 const home = () => {
   const loan = num("hLoan"), age = num("hAge");
   if (!loan || !age) return out("hRes", "", "—", "Tenure is up to 35 years, ending by age 70.");
-  if (age >= 70) return out("hRes", "bad", "Not possible", "❌ Loan cannot be taken because age has reached 70.");
-  const yrs = Math.min(35, 70 - age), m = pmt(loan, num("hRate") || 4, yrs);
-  out("hRes", "", rm(m) + " / month", "", rows([["Loan tenure", yrs + " years"], ["Monthly instalment", rm(m), 1], ["Net income needed (about)", rm(m / .6)]]));
+  if (age >= 70) return out("hRes", "bad", "Not possible", "Loan cannot be taken because age has reached 70.", "", ["stop", "Not eligible", "Use a younger joint borrower (e.g. a child) as the main applicant, or look at a cash purchase."]);
+  const yrs = Math.min(35, 70 - age), m = pmt(loan, num("hRate") || 4, yrs), need = m / .6;
+  const adv = yrs < 20 ? ["check", "Short tenure", `Only ${yrs} years because of age, so the instalment is high. A younger joint borrower can stretch it to 35 years.`]
+    : yrs < 35 ? ["go", "Ready", `Tenure is ${yrs} years (ends at age 70). Check the client's net income is at least ${rm(need)}, then use the DSR tab to confirm.`]
+    : ["go", "Ready", `Full 35-year tenure. Client needs a net income of about ${rm(need)}. Confirm with the DSR tab.`];
+  out("hRes", "", rm(m) + " / month", "", rows([["Loan tenure", yrs + " years"], ["Monthly instalment", rm(m), 1], ["Net income needed (about)", rm(need)]]), adv);
 };
 ["hLoan", "hRate", "hAge"].forEach(id => $(id).oninput = home);
 
@@ -113,7 +122,10 @@ const roi = () => {
   const [cls, msg] = pct >= .2 ? ["good", "Very strong monthly profit. Very good for investment."] : pct >= .1 ? ["good", "Monthly profit is high and stable. Good choice."] : pct >= .05 ? ["good", "Good profit. Worth considering."] : pct >= 0 ? ["", "Small monthly profit. Can take if location is good."] : pct > -.1 ? ["bad", "Small monthly loss. Better think first."] : pct > -.25 ? ["bad", "You will lose money every month. Not recommended."] : ["bad", "DON'T TAKE: high monthly loss."];
   out("rRes", cls, (net >= 0 ? "+" : "−") + rm(Math.abs(net)) + " / month", msg, rows([
     ["Annual rent", rm(rent * 12)], ["Annual instalment", rm(inst * 12)], ["Annual maintenance + other", rm((num("rFee") + num("rOther")) * 12)],
-    ["Net yearly", (net >= 0 ? "" : "−") + rm(Math.abs(net * 12)), 1], ...(price ? [["Rental yield (gross)", (rent * 12 / price * 100).toFixed(1) + "%"]] : [])]));
+    ["Net yearly", (net >= 0 ? "" : "−") + rm(Math.abs(net * 12)), 1], ...(price ? [["Rental yield (gross)", (rent * 12 / price * 100).toFixed(1) + "%"]] : [])]),
+    pct >= .05 ? ["go", "Good investment", "Rent covers all costs with profit left. Check the rent is realistic for the area, then proceed."]
+    : pct >= 0 ? ["check", "Break-even", "Rent just covers costs. Fine for long-term value if the location is good; a bigger down payment improves the cash flow."]
+    : ["stop", "Losing money monthly", `Investor must top up ${rm(-net)} every month. Negotiate a lower price, put more down payment, or choose another unit.`]);
 };
 ["rPrice", "rRent", "rInst", "rFee", "rOther"].forEach(id => $(id).oninput = roi);
 
@@ -135,7 +147,10 @@ const seller = () => {
   const total = agent + lawyer + disb + rpgt + pen, net = sell - total - loan;
   out("sRes", net < 0 ? "bad" : "good", "Net cash " + (net < 0 ? "−" : "") + rm(Math.abs(net)), buy ? `Gross profit ${rm(gross)}` : "Add the buying price to include RPGT.", rows([
     ["Agent fee (3% + 8% SST = 3.24%)", rm(agent)], ["Lawyer fee" + (own ? "" : " (buyer's lawyer)"), rm(lawyer)], ["Disbursement", rm(disb)],
-    ["RPGT" + (rate ? ` (${rate * 100}%)` : " (none)"), rm(rpgt)], ["Bank penalty", rm(pen)], ["Loan balance to settle", rm(loan)], ["Net cash received", (net < 0 ? "−" : "") + rm(Math.abs(net)), 1]]));
+    ["RPGT" + (rate ? ` (${rate * 100}%)` : " (none)"), rm(rpgt)], ["Bank penalty", rm(pen)], ["Loan balance to settle", rm(loan)], ["Net cash received", (net < 0 ? "−" : "") + rm(Math.abs(net)), 1]]),
+    net < 0 ? ["stop", "Seller must top up", `The sale does not cover the loan. Seller needs to pay about ${rm(-net)} to settle. Review the price, or wait for the loan to reduce.`]
+    : rpgt > 0 ? ["check", "Ready, but RPGT applies", `Seller pays ${rm(rpgt)} RPGT. Holding until year 6 removes it, so explain this before listing.`]
+    : ["go", "Ready to list", `Seller receives about ${rm(net)} cash after all costs. Agree the price and get the listing signed.`]);
 };
 ["sBuy", "sSell", "sLoan", "sYrs", "sLaw", "sPen"].forEach(id => $(id).oninput = $(id).onchange = seller);</script>
 </main>
