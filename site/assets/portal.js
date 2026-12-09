@@ -1,24 +1,13 @@
 // Shared header, footer and helpers for every page inside /portal/.
 (() => {
-  const NAV = [
-    ["/portal/", "Home"],
-    ["https://ezysales.site/", "Listings ↗"],
-    ["/portal/calculators.html", "Calculators"],
-    ["/portal/onboarding.html", "Training"],
-    ["/portal/toolkit/", "Scripts"],
-    ["/portal/toolkit/marketing.html", "Copywriting"],
-    ["/portal/projects.html", "Projects"],
-  ];
-  const here = location.pathname.replace(/index\.html$/, "");
   const top = document.getElementById("top");
   if (top) {
     top.className = "top";
+    const home = /^\/portal\/?(index\.html)?$/.test(location.pathname);
     top.innerHTML = `<div class="wrap">
       <a class="brand" href="/portal/"><img src="/assets/ezysales-shield-white.png" alt=""><span>EzySales<small>Academy</small></span></a>
-      <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
-      <nav class="nav">${NAV.map(([h, t]) => `<a href="${h}"${h === here ? ' class="on" aria-current="page"' : ""}${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`).join("")}</nav></div>`;
-    const b = top.querySelector(".menu-btn"), n = top.querySelector(".nav");
-    b.onclick = () => b.setAttribute("aria-expanded", n.classList.toggle("open"));
+      <div class="top-btns"><a class="home-btn" href="https://ezysales.site/" target="_blank" rel="noopener">Listings ↗</a>
+      <a class="home-btn${home ? " on" : ""}" href="/portal/"${home ? ' aria-current="page"' : ""}>🏠 Home</a></div></div>`;
   }
   document.addEventListener("DOMContentLoaded", () => {
   const foot = document.getElementById("foot");

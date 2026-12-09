@@ -37,6 +37,9 @@ p{margin:0 0 1em}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
 .nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;opacity:.85}
 .nav a:hover,.nav a.on{opacity:1;background:rgba(255,255,255,.12)}
+.top-btns{margin-left:auto;display:flex;gap:8px}
+.home-btn{padding:8px 16px;white-space:nowrap;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:#fff;background:rgba(255,255,255,.12)}
+.home-btn:hover{background:rgba(255,255,255,.2)}
 .menu-btn{display:none;background:none;border:0;color:#fff;font-size:26px;line-height:1;padding:6px 8px;cursor:pointer}
 @media (max-width:760px){
   .menu-btn{display:block}
@@ -179,3 +182,4 @@ footer a{color:#fff}
 .app.main{background:var(--brand);border-color:var(--brand);color:#fff}
 .app.main .ic{background:rgba(255,255,255,.14)}
 @media (min-width:640px){.app .ic{width:64px;height:64px;font-size:32px}.app .t{font-size:15px}}
+@media (max-width:480px){.top-btns{gap:6px}.home-btn{padding:7px 11px;font-size:14px}.top .brand span{font-size:16px}}
