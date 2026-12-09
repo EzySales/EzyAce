@@ -55,12 +55,16 @@
   to = "/portal/library.html"
   status = 301
 [[redirects]]
+  from = "/portal/projects.html"
+  to = "https://ezysales.site/"
+  status = 301
+[[redirects]]
   from = "/projects.html"
-  to = "/portal/projects.html"
+  to = "https://ezysales.site/"
   status = 301
 [[redirects]]
   from = "/project_detail.html"
-  to = "/portal/projects.html"
+  to = "https://ezysales.site/"
   status = 301
 [[redirects]]
   from = "/calculators.html"
