@@ -183,7 +183,7 @@ footer a{color:#fff}
 .app .ic{width:44px;height:44px;flex:none;border-radius:12px;background:#fff1ec;display:grid;place-items:center;font-size:23px}
 .app .t{font-size:16px;font-weight:700;flex:1}
 .app::after{content:"›";font-size:24px;line-height:1;opacity:.45}
-.app.main{background:var(--brand);border-color:var(--brand);color:#fff}
-.app.main .ic{background:rgba(255,255,255,.14)}
-.app.main::after{content:"↗";font-size:18px;opacity:.8}
+.app.main::after{content:"↗";font-size:18px}
+.app:hover,.app:active,.app:focus-visible{background:var(--brand);border-color:var(--brand);color:#fff}
+.app:hover .ic,.app:active .ic,.app:focus-visible .ic{background:rgba(255,255,255,.14)}
 @media (max-width:480px){.top-btns{gap:6px}.home-btn{padding:7px 11px;font-size:14px}.top .brand span{font-size:16px}}
