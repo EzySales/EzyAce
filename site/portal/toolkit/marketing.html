@@ -7,606 +7,83 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#12355b">
 <link rel="icon" href="/assets/logo-mark.svg">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800\&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-<style>.mk{margin-bottom:16px}.mk h2{font-size:19px;margin-bottom:14px}.property-grid,.style-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.property-card,.style-card{border:2px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;font-size:26px;background:var(--bg);transition:border-color .15s}.property-card span{display:block;font-size:15px;font-weight:700;margin-top:4px}.style-card h3{font-size:15px;margin:6px 0 2px}.style-card p{font-size:13px;color:var(--soft);margin:0}.property-card.active,.style-card.active{border-color:var(--accent);background:#fff5f2}.form-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.form-grid textarea,.form-grid .full{grid-column:1/-1}.mk .hidden,.hidden{display:none!important}.checkbox-group{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.checkbox-item{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:500;cursor:pointer}.checkbox-item input{width:18px;height:18px;min-height:0;accent-color:var(--brand)}#generateBtn,#copyBtn,#clearBtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:999px;border:0;font-weight:700;cursor:pointer;background:var(--brand);color:#fff}#generateBtn{background:var(--accent);width:100%}#clearBtn{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.output-box textarea{min-height:320px;font-size:15px;line-height:1.6}.action-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}</style></head>
+<style>
+.cap .step{font-size:13px;font-weight:800;color:var(--brand);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.chips{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;margin:0 0 10px}
+.chips button{min-height:0;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 4px;font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.chips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.cap textarea{min-height:0;resize:vertical}
+#out{min-height:260px;font-size:14.5px;line-height:1.55;background:#fff;white-space:pre-wrap}
+.acts{display:flex;gap:8px;margin-top:10px}.acts .btn{flex:1}
+.cap .hint{font-size:12.5px;color:var(--soft);margin:4px 0 0}
+</style>
+</head>
 <body>
 <header id="top"></header>
 <script src="/assets/portal.js"></script>
 <main>
-<div class="wrap p-head"><h1>Ad Captions</h1><p>Write a property post in 30 seconds. Pick the type, fill in what you know, choose a style.</p></div><div class="wrap p-body">
-
-
-<div class="panel mk">
-
-<h2>Step 1 • Choose Property Type</h2>
-
-<div class="property-grid" id="propertyGrid">
-
-<div class="property-card active" data-slug="apartment" data-value="High-Rise Apartment / Condo / Serviced Residence">
-🏢
-<span>Apartment</span>
-</div>
-
-<div class="property-card" data-slug="landed" data-value="Landed House">
-🏠
-<span>Landed</span>
-</div>
-
-<div class="property-card" data-slug="shoplot" data-value="Shop Lot">
-🏬
-<span>Shoplot</span>
-</div>
-
-<div class="property-card" data-slug="land" data-value="Land">
-🌾
-<span>Land</span>
-</div>
-
-<div class="property-card" data-slug="factory" data-value="Factory / Industrial">
-🏭
-<span>Factory</span>
-</div>
-
-</div>
-
-</div>
-
-<!-- PROPERTY DETAILS -->
-
-<div class="panel mk">
-
-<h2>Step 2 • Property Details</h2>
-
-<!-- ============ APARTMENT / CONDO ============ -->
-<div class="detail-fields" id="fields-apartment">
-
-<div class="form-grid">
-
-<div>
-<label for="apt_project">Project Name</label>
-<input type="text" id="apt_project" placeholder="e.g. Bukit Sentosa Residence">
-</div>
-
-<div>
-<label for="apt_location">Location / Address</label>
-<input type="text" id="apt_location" placeholder="e.g. Rawang">
-</div>
-
-<div>
-<label for="apt_price">Price (RM)</label>
-<input type="number" id="apt_price">
-</div>
-
-<div>
-<label for="apt_pricepsf">Price per sqft (RM)</label>
-<input type="number" id="apt_pricepsf" placeholder="auto-calculated">
-</div>
-
-<div>
-<label for="apt_bedroom">Bedrooms</label>
-<input type="number" id="apt_bedroom">
-</div>
-
-<div>
-<label for="apt_bathroom">Bathrooms</label>
-<input type="number" id="apt_bathroom">
-</div>
-
-<div>
-<label for="apt_builtup">Built-up size (sqft)</label>
-<input type="number" id="apt_builtup">
-</div>
-
-<div>
-<label for="apt_floor">Floor Level / Facing Direction</label>
-<input type="text" id="apt_floor" placeholder="e.g. Level 12, facing pool">
-</div>
-
-<div>
-<label for="apt_parking">Car Parks</label>
-<input type="number" id="apt_parking">
-</div>
-
-<div>
-<label for="apt_tenure">Tenure</label>
-<select id="apt_tenure">
-<option>Freehold</option>
-<option>Leasehold</option>
-</select>
-</div>
-
-<div>
-<label for="apt_furnishing">Furnishing Status</label>
-<select id="apt_furnishing">
-<option>Bare</option>
-<option>Partially Furnished</option>
-<option>Fully Furnished</option>
-</select>
-</div>
-
-<div>
-<label for="apt_maintenance">Maintenance Fee</label>
-<input type="text" id="apt_maintenance" placeholder="e.g. RM0.35 psf or RM250/month">
-</div>
-
-<div>
-<label for="apt_developer">Developer Name (if new project)</label>
-<input type="text" id="apt_developer" placeholder="e.g. IOI Properties">
-</div>
-
-</div>
-
-<div style="margin-top:18px">
-<label>Facilities</label>
-<div class="checkbox-group">
-<label class="checkbox-item"><input type="checkbox" class="apt-facility" value="Swimming Pool">Swimming Pool</label>
-<label class="checkbox-item"><input type="checkbox" class="apt-facility" value="Gymnasium">Gymnasium</label>
-<label class="checkbox-item"><input type="checkbox" class="apt-facility" value="24hr Security">24hr Security</label>
-<label class="checkbox-item"><input type="checkbox" class="apt-facility" value="Playground">Playground</label>
-<label class="checkbox-item"><input type="checkbox" class="apt-facility" value="Surau">Surau</label>
-<label class="checkbox-item"><input type="checkbox" class="apt-facility" value="Multipurpose Hall">Multipurpose Hall</label>
-<label class="checkbox-item"><input type="checkbox" class="apt-facility" value="BBQ Area">BBQ Area</label>
-<label class="checkbox-item"><input type="checkbox" class="apt-facility" value="Jogging Track">Jogging Track</label>
-</div>
-</div>
-
-<div class="form-grid" style="margin-top:18px">
-<div>
-<label for="apt_nearby">Nearby Amenities (schools, malls, highways, MRT/LRT)</label>
-<input type="text" id="apt_nearby" placeholder="e.g. IOI Mall, SJKC, LATAR Highway">
-</div>
-</div>
-
-<div style="margin-top:18px">
-<label for="apt_features">Special Features</label>
-<textarea id="apt_features" rows="3" placeholder="e.g. Renovated, corner unit, dual key"></textarea>
-</div>
-
-</div>
-
-<!-- ============ LANDED HOUSE ============ -->
-<div class="detail-fields hidden" id="fields-landed">
-
-<div class="form-grid">
-
-<div>
-<label for="landed_project">Project Name / Address</label>
-<input type="text" id="landed_project" placeholder="e.g. Taman Sentosa Jaya">
-</div>
-
-<div>
-<label for="landed_housetype">House Type</label>
-<select id="landed_housetype">
-<option>1-Storey Terrace</option>
-<option>2-Storey Terrace</option>
-<option>Semi-D</option>
-<option>Bungalow</option>
-<option>Cluster</option>
-<option>Townhouse</option>
-</select>
-</div>
-
-<div>
-<label for="landed_price">Price (RM)</label>
-<input type="number" id="landed_price">
-</div>
-
-<div>
-<label for="landed_bedroom">Bedrooms</label>
-<input type="number" id="landed_bedroom">
-</div>
-
-<div>
-<label for="landed_bathroom">Bathrooms</label>
-<input type="number" id="landed_bathroom">
-</div>
-
-<div>
-<label for="landed_landsize">Land Size</label>
-<input type="text" id="landed_landsize" placeholder="e.g. 22 x 75">
-</div>
-
-<div>
-<label for="landed_builtup">Built-up Size (sqft)</label>
-<input type="number" id="landed_builtup">
-</div>
-
-<div>
-<label for="landed_parking">Car Parks (porch capacity)</label>
-<input type="number" id="landed_parking">
-</div>
-
-<div>
-<label for="landed_tenure">Tenure</label>
-<select id="landed_tenure">
-<option>Freehold</option>
-<option>Leasehold</option>
-</select>
-</div>
-
-<div>
-<label for="landed_renovation">Renovation Status</label>
-<select id="landed_renovation">
-<option>Original Condition</option>
-<option>Partially Renovated</option>
-<option>Fully Renovated</option>
-<option>Extended</option>
-</select>
-</div>
-
-<div>
-<label for="landed_facing">Facing Direction</label>
-<input type="text" id="landed_facing" placeholder="e.g. North-East">
-</div>
-
-<div>
-<label for="landed_lottype">Lot Type</label>
-<select id="landed_lottype">
-<option>Intermediate</option>
-<option>Corner Lot</option>
-<option>End Lot</option>
-</select>
-</div>
-
-<div>
-<label for="landed_gated">Gated & Guarded</label>
-<select id="landed_gated">
-<option>Yes</option>
-<option>No</option>
-</select>
-</div>
-
-<div>
-<label for="landed_nearby">Nearby Amenities</label>
-<input type="text" id="landed_nearby" placeholder="e.g. IOI Mall, SJKC, LATAR Highway">
-</div>
-
-</div>
-
-<div style="margin-top:18px">
-<label for="landed_features">Special Features</label>
-<textarea id="landed_features" rows="3" placeholder="e.g. Extended kitchen, private garden"></textarea>
-</div>
-
-</div>
-
-<!-- ============ SHOP LOT ============ -->
-<div class="detail-fields hidden" id="fields-shoplot">
-
-<div class="form-grid">
-
-<div>
-<label for="shop_project">Project Name / Address</label>
-<input type="text" id="shop_project" placeholder="e.g. Jalan Besar Shoplot">
-</div>
-
-<div>
-<label for="shop_price">Price (RM) or Rental (RM/month)</label>
-<input type="text" id="shop_price">
-</div>
-
-<div>
-<label for="shop_storeys">Number of Storeys</label>
-<select id="shop_storeys">
-<option>1-Storey</option>
-<option>2-Storey</option>
-<option>3-Storey</option>
-</select>
-</div>
-
-<div>
-<label for="shop_size">Built-up / Land Size</label>
-<input type="text" id="shop_size" placeholder="e.g. 20 x 70, 2,200 sqft">
-</div>
-
-<div>
-<label for="shop_frontage">Frontage Width</label>
-<input type="text" id="shop_frontage" placeholder="e.g. 20ft">
-</div>
-
-<div>
-<label for="shop_parking">Car Parks / Parking Availability</label>
-<input type="text" id="shop_parking" placeholder="e.g. 4 open lots + roadside">
-</div>
-
-<div>
-<label for="shop_tenure">Tenure</label>
-<select id="shop_tenure">
-<option>Freehold</option>
-<option>Leasehold</option>
-</select>
-</div>
-
-<div>
-<label for="shop_zoning">Current Use / Zoning</label>
-<select id="shop_zoning">
-<option>Retail</option>
-<option>F&B</option>
-<option>Office</option>
-<option>Mixed</option>
-</select>
-</div>
-
-<div>
-<label for="shop_tenanted">Tenanted Status</label>
-<select id="shop_tenanted">
-<option>Vacant</option>
-<option>Tenanted</option>
-</select>
-</div>
-
-<div>
-<label for="shop_condition">Renovation / Condition</label>
-<select id="shop_condition">
-<option>Bare Unit</option>
-<option>Fitted</option>
-<option>Ready to Operate</option>
-</select>
-</div>
-
-<div>
-<label for="shop_location_type">Footfall / Location Type</label>
-<select id="shop_location_type">
-<option>Corner Lot</option>
-<option>Main Road Facing</option>
-<option>Inside Commercial Hub</option>
-</select>
-</div>
-
-<div>
-<label for="shop_nearby">Nearby Amenities / Anchor Tenants</label>
-<input type="text" id="shop_nearby" placeholder="e.g. Near AEON, main road">
-</div>
-
-</div>
-
-<div class="form-grid hidden" id="shop-tenanted-wrap" style="margin-top:18px">
-<div>
-<label for="shop_rentalincome">Monthly Rental Income (RM)</label>
-<input type="number" id="shop_rentalincome">
-</div>
-<div>
-<label for="shop_leaseexpiry">Lease Expiry</label>
-<input type="text" id="shop_leaseexpiry" placeholder="e.g. Dec 2026">
-</div>
-</div>
-
-</div>
-
-<!-- ============ LAND ============ -->
-<div class="detail-fields hidden" id="fields-land">
-
-<div class="form-grid">
-
-<div>
-<label for="land_location">Location / Lot Number</label>
-<input type="text" id="land_location" placeholder="e.g. Lot 1234, Rawang">
-</div>
-
-<div>
-<label for="land_price">Price (RM) or Price per sqft/acre</label>
-<input type="text" id="land_price">
-</div>
-
-<div>
-<label for="land_size">Land Size</label>
-<input type="number" id="land_size">
-</div>
-
-<div>
-<label for="land_sizeunit">Size Unit</label>
-<select id="land_sizeunit">
-<option>sqft</option>
-<option>acres</option>
-<option>hectares</option>
-</select>
-</div>
-
-<div>
-<label for="land_tenure">Land Title Type</label>
-<select id="land_tenure">
-<option>Freehold</option>
-<option>Leasehold</option>
-</select>
-</div>
-
-<div id="land-lease-years-wrap" class="hidden">
-<label for="land_leaseyears">Leasehold Years Remaining</label>
-<input type="number" id="land_leaseyears">
-</div>
-
-<div>
-<label for="land_category">Land Category</label>
-<select id="land_category">
-<option>Residential</option>
-<option>Agricultural</option>
-<option>Industrial</option>
-<option>Commercial</option>
-</select>
-</div>
-
-<div>
-<label for="land_topography">Topography</label>
-<select id="land_topography">
-<option>Flat</option>
-<option>Hillside</option>
-<option>Sloped</option>
-</select>
-</div>
-
-<div>
-<label for="land_roadaccess">Road Access</label>
-<select id="land_roadaccess">
-<option>Paved Road Access</option>
-<option>Requires Access Road</option>
-</select>
-</div>
-
-<div>
-<label for="land_zoning">Zoning / Conversion Potential</label>
-<input type="text" id="land_zoning" placeholder="e.g. Can be converted to commercial">
-</div>
-
-<div>
-<label for="land_nearby">Nearby Landmarks / Access Points</label>
-<input type="text" id="land_nearby" placeholder="e.g. 5 min to LATAR Highway">
-</div>
-
-</div>
-
-<div style="margin-top:18px">
-<label>Utilities Available</label>
-<div class="checkbox-group">
-<label class="checkbox-item"><input type="checkbox" class="land-utility" value="Electricity">Electricity</label>
-<label class="checkbox-item"><input type="checkbox" class="land-utility" value="Water">Water</label>
-<label class="checkbox-item"><input type="checkbox" class="land-utility" value="Sewerage">Sewerage</label>
-</div>
-</div>
-
-</div>
-
-<!-- ============ FACTORY / INDUSTRIAL ============ -->
-<div class="detail-fields hidden" id="fields-factory">
-
-<div class="form-grid">
-
-<div>
-<label for="factory_project">Project Name / Address</label>
-<input type="text" id="factory_project">
-</div>
-
-<div>
-<label for="factory_price">Price (RM) or Rental (RM/month)</label>
-<input type="text" id="factory_price">
-</div>
-
-<div>
-<label for="factory_size">Built-up / Land Size</label>
-<input type="text" id="factory_size" placeholder="e.g. 40,000 sqft built-up">
-</div>
-
-<div>
-<label for="factory_ceiling">Ceiling Height</label>
-<input type="text" id="factory_ceiling" placeholder="e.g. 12m">
-</div>
-
-<div>
-<label for="factory_loading">Floor Loading Capacity</label>
-<input type="text" id="factory_loading" placeholder="e.g. 5 tonnes/sqm">
-</div>
-
-<div>
-<label for="factory_loadingbay">Loading Bay / Container Access</label>
-<input type="text" id="factory_loadingbay" placeholder="e.g. 3 loading bays, container accessible">
-</div>
-
-<div>
-<label for="factory_power">Power Supply</label>
-<input type="text" id="factory_power" placeholder="e.g. 3-phase, 200 amp">
-</div>
-
-<div>
-<label for="factory_office">Office Space Included (sqft)</label>
-<input type="text" id="factory_office">
-</div>
-
-<div>
-<label for="factory_tenure">Tenure</label>
-<select id="factory_tenure">
-<option>Freehold</option>
-<option>Leasehold</option>
-</select>
-</div>
-
-<div>
-<label for="factory_zoning">Zoning</label>
-<select id="factory_zoning">
-<option>Light Industrial</option>
-<option>Medium Industrial</option>
-<option>Heavy Industrial</option>
-</select>
-</div>
-
-<div>
-<label for="factory_water">Water / Effluent Discharge System</label>
-<input type="text" id="factory_water" placeholder="e.g. Available, IWK connected">
-</div>
-
-<div>
-<label for="factory_nearby">Nearby Highways / Ports</label>
-<input type="text" id="factory_nearby" placeholder="e.g. 5 min to NKVE, Port Klang 30km">
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="panel mk">
-
-<h2>Step 3 • Choose Marketing Style</h2>
-
-<div class="style-grid" id="styleGrid">
-
-<div class="style-card active" data-value="Professional">
-💼
-<h3>Professional</h3>
-<p>Formal property listing.</p>
-</div>
-
-<div class="style-card" data-value="Luxury">
-✨
-<h3>Luxury</h3>
-<p>Premium & elegant wording.</p>
-</div>
-
-<div class="style-card" data-value="Investment">
-📈
-<h3>Investment</h3>
-<p>Focus on ROI & rental.</p>
-</div>
-
-<div class="style-card" data-value="Urgent Sale">
-🔥
-<h3>Urgent Sale</h3>
-<p>Create urgency.</p>
-</div>
-
-<div class="style-card" data-value="Friendly">
-😊
-<h3>Friendly</h3>
-<p>Casual & conversational.</p>
-</div>
-
-</div>
-
-</div>
-
-<div class="panel mk">
-
-<h2>Step 4 • Generate</h2>
-
-<button id="generateBtn">✨ Generate Marketing Copy</button>
-
-</div>
-
-<div class="panel mk">
-
-<h2>Generated Copywriting</h2>
-
-<div class="output-box">
-<textarea id="generatedText" placeholder="Your generated copywriting will appear here..." readonly></textarea>
-</div>
-
-<div class="action-buttons">
-<button id="copyBtn">📋 Copy</button>
-<button id="clearBtn">🔄 Clear Form</button>
-</div>
-
-</div>
-
-</div><script src="/portal/toolkit/marketing.js"></script>
+<div class="wrap p-head"><h1>Ad Captions</h1><p>Fill in what you know. Your caption is written as you type: copy it and post.</p></div>
+<div class="wrap p-body">
+<div class="panel cap">
+  <p class="step">1 · What are you posting?</p>
+  <div class="chips" id="type" style="--n:4"><button class="on" data-v="House">🏠 House</button><button data-v="Condo">🏢 Condo</button><button data-v="Shop">🏬 Shop</button><button data-v="Land">🌾 Land</button></div>
+  <div class="chips" id="deal" style="--n:2"><button class="on" data-v="sale">For sale</button><button data-v="rent">For rent</button></div>
+
+  <p class="step">2 · Details</p>
+  <div class="fields">
+    <div style="grid-column:1/-1"><label for="where">Project / area</label><input id="where" placeholder="e.g. Laman Sendayan, Bandar Sri Sendayan"></div>
+    <div><label for="price">Price (RM)</label><input id="price" inputmode="numeric" placeholder="e.g. 470000"></div>
+    <div><label for="size">Size (sqft)</label><input id="size" inputmode="numeric" placeholder="e.g. 2152"></div>
+    <div class="room"><label for="bed">Bedrooms</label><input id="bed" inputmode="numeric" placeholder="e.g. 4"></div>
+    <div class="room"><label for="bath">Bathrooms</label><input id="bath" inputmode="numeric" placeholder="e.g. 3"></div>
+    <div style="grid-column:1/-1"><label for="hi">Highlights (one per line)</label><textarea id="hi" rows="3" placeholder="Freehold, Non-Bumi&#10;Gated &amp; guarded&#10;Near school and highway"></textarea></div>
+  </div>
+
+  <p class="step" style="margin-top:12px">3 · Style</p>
+  <div class="chips" id="style" style="--n:3"><button class="on" data-v="simple">😊 Simple</button><button data-v="hot">🔥 Hot deal</button><button data-v="invest">📈 Investment</button></div>
+
+  <label for="out">Your caption</label>
+  <textarea id="out" readonly></textarea>
+  <div class="acts"><button class="btn" id="copy">📋 Copy</button><a class="btn wa" id="wa" target="_blank" rel="noopener">WhatsApp</a></div>
+  <p class="hint">Tip: add 3–5 clear photos, with the front of the house first.</p>
+</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const pick = id => $(id).querySelector(".on").dataset.v;
+["type", "deal", "style"].forEach(id => $(id).onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  $(id).querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); make();
+});
+const money = v => { const n = parseFloat(String(v).replace(/[^\d.]/g, "")); return n ? "RM" + n.toLocaleString("en-MY") : ""; };
+const make = () => {
+  const type = pick("type"), rent = pick("deal") === "rent", style = pick("style");
+  document.querySelectorAll(".room").forEach(x => x.hidden = type === "Shop" || type === "Land");
+  const where = $("where").value.trim(), price = money($("price").value), size = $("size").value.trim();
+  const bed = $("bed").value.trim(), bath = $("bath").value.trim();
+  const his = $("hi").value.split("\n").map(s => s.trim()).filter(Boolean);
+  const what = `${type} ${rent ? "for Rent" : "for Sale"}`;
+  const head = { simple: `🏡 ${what}${where ? " | " + where : ""}`, hot: `🔥 HOT DEAL: ${what.toUpperCase()}${where ? " | " + where : ""} 🔥`, invest: `📈 Investment Pick: ${what}${where ? " | " + where : ""}` }[style];
+  const lines = [head, ""];
+  if (price) lines.push(`💰 ${price}${rent ? " / month" : ""}`);
+  if (!$("bed").closest(".room").hidden && (bed || bath)) lines.push(`🛏 ${bed || "-"} bedrooms  🛁 ${bath || "-"} bathrooms`);
+  if (size) lines.push(`📐 ${Number(size.replace(/\D/g, "")).toLocaleString("en-MY") || size} sqft`);
+  if (his.length) lines.push("", ...his.map(h => "✅ " + h));
+  lines.push("", {
+    simple: rent ? "Ready to move in. Viewing can be arranged." : "A great choice for your family. Viewing can be arranged.",
+    hot: rent ? "Won't last long! Message now to book a viewing." : "Priced to sell, so it won't last long! Message now before it's gone.",
+    invest: rent ? "Good location with steady demand." : "Good for own stay or rental income in a growing area. Ask me for the numbers."
+  }[style], "", "📲 PM / WhatsApp for viewing");
+  $("out").value = lines.join("\n");
+  $("wa").href = "https://wa.me/?text=" + encodeURIComponent($("out").value);
+};
+document.querySelectorAll(".cap input,.cap textarea:not(#out)").forEach(x => x.oninput = make);
+$("copy").onclick = () => copyText($("out").value);
+make();
+</script>
 </main>
 <footer id="foot"></footer>
+</body>
+</html>
