@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contacts · EzySales Academy</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12355b">
+<link rel="icon" href="/assets/logo-mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.ct-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.ct-tabs button{min-height:0;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 4px;font-weight:600;font-size:14px;cursor:pointer}
+.ct-tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+#q{margin-bottom:10px}
+.ct-group{font-size:13px;font-weight:800;color:var(--brand);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 6px}
+.ct{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;gap:12px;align-items:center}
+.ct .av{width:42px;height:42px;flex:none;border-radius:12px;background:#fff1ec;display:grid;place-items:center;font-size:21px}
+.ct .who{flex:1;min-width:0}
+.ct .nm{font-weight:700;line-height:1.3}
+.ct .co{font-size:13px;color:var(--soft);line-height:1.35}
+.ct .nt{font-size:12.5px;color:var(--soft);margin-top:2px;overflow-wrap:anywhere}
+.ct .bt{display:flex;gap:6px;flex:none}
+.ct .bt a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:18px;background:var(--card);border:1px solid var(--line)}
+.ct .bt a.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.empty{text-align:center;color:var(--soft);padding:28px 10px;font-size:14px}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<script src="/assets/portal.js"></script>
+<main>
+<div class="wrap p-head"><h1>Contacts</h1><p>Our bankers and lawyers. Tap to call or WhatsApp.</p></div>
+<div class="wrap p-body">
+  <div class="ct-tabs" id="tabs"><button class="on" data-g="">All</button><button data-g="Banker">🏦 Bankers</button><button data-g="Lawyer">⚖️ Lawyers</button></div>
+  <input id="q" type="search" placeholder="Search name, bank or firm…" aria-label="Search contacts">
+  <div id="list"></div>
+</div>
+<script src="/assets/academy.js"></script>
+<script src="/portal/contacts-data.js"></script>
+<script>
+const ICON = { Banker: "🏦", Lawyer: "⚖️" }, NAME = { Banker: "Bankers", Lawyer: "Lawyers" };
+let all = (window.CONTACTS || []).map(([group, name, company, role, phone, email, note]) => ({ group, name, company, role, phone, email, note }));
+const tel = p => String(p || "").replace(/[^\d+]/g, "");
+const wa = p => { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("0")) d = "6" + d; return d.length >= 9 ? "https://wa.me/" + d : ""; };
+const draw = () => {
+  const g = document.querySelector("#tabs .on").dataset.g, q = document.getElementById("q").value.trim().toLowerCase();
+  const rows = all.filter(c => c.name && (!g || c.group === g) && (!q || Object.values(c).join(" ").toLowerCase().includes(q)));
+  if (!rows.length) { document.getElementById("list").innerHTML = `<p class="empty">${all.length ? "No match." : "No contacts yet."}</p>`; return; }
+  const groups = [...new Set(rows.map(c => NAME[c.group] ? c.group : "Others"))];
+  document.getElementById("list").innerHTML = groups.map(gr => `<div class="ct-group">${esc(NAME[gr] || "Others")}</div>` + rows.filter(c => (NAME[c.group] ? c.group : "Others") === gr).map(c => `
+    <div class="ct"><div class="av">${ICON[c.group] || "👤"}</div>
+      <div class="who"><div class="nm">${esc(c.name)}</div><div class="co">${esc([c.company, c.role].filter(Boolean).join(" · "))}</div>${c.note ? `<div class="nt">${esc(c.note)}</div>` : ""}${c.email ? `<div class="nt"><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div>` : ""}</div>
+      <div class="bt">${tel(c.phone) ? `<a href="tel:${esc(tel(c.phone))}" aria-label="Call ${esc(c.name)}">📞</a>` : ""}${wa(c.phone) ? `<a class="wa" href="${esc(wa(c.phone))}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(c.name)}">💬</a>` : ""}</div>
+    </div>`).join("")).join("");
+};
+document.getElementById("tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b)); draw(); };
+document.getElementById("q").oninput = draw;
+draw();
+loadTab("Contacts").then(rows => { if (rows) { all = rows.map(r => ({ group: r.group, name: r.name, company: r.company, role: r.role, phone: r.phone, email: r.email, note: r.note })); draw(); } });
+</script>
+</main>
+<footer id="foot"></footer>
+</body>
+</html>
