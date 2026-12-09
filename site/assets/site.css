@@ -187,3 +187,20 @@ footer a{color:#fff}
 .app:hover,.app:active,.app:focus-visible{background:var(--brand);border-color:var(--brand);color:#fff}
 .app:hover .ic,.app:active .ic,.app:focus-visible .ic{background:rgba(255,255,255,.14)}
 @media (max-width:480px){.top-btns{gap:6px}.home-btn{padding:7px 11px;font-size:14px}.top .brand span{font-size:16px}}
+/* compact page layout: everything fits a phone screen for a screenshot */
+.p-head{padding-top:16px;padding-bottom:4px}
+.p-head h1{font-size:clamp(24px,4vw,32px);margin-bottom:2px}
+.p-head p{font-size:14px;margin:0}
+.p-body{padding-top:10px;padding-bottom:28px}
+.tabs{margin-bottom:10px}
+.tabs button{padding:6px 14px;font-size:14px}
+.panel{padding:16px}
+.fields{gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+label{font-size:13px;margin-bottom:4px}
+.panel input,.panel select{min-height:42px;padding:8px 12px}
+.res{margin-top:12px;padding:14px}
+.res .big{font-size:20px}
+.res .note{font-size:13px}
+.res table{margin-top:8px;font-size:14px}
+.res td{padding:5px 0}
+@media (max-width:480px){.fields>div:has(select){grid-column:1/-1}}
