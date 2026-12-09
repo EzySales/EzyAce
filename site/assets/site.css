@@ -204,3 +204,16 @@ label{font-size:13px;margin-bottom:4px}
 .res table{margin-top:8px;font-size:14px}
 .res td{padding:5px 0}
 @media (max-width:480px){.fields>div:has(select){grid-column:1/-1}}
+/* tight calculator results: label left, amount right, on one line */
+.res{padding:12px 14px}
+.res .big{font-size:19px;line-height:1.25}
+.res .note{font-size:12.5px;margin-top:2px;line-height:1.4}
+.res table{margin-top:6px;font-size:13.5px;line-height:1.35}
+.res td{padding:4px 0}
+.res tr.sum td{font-size:15px}
+@media (max-width:520px){
+  .res tr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:4px 0}
+  .res td{display:block}
+  .res td:first-child{flex:1 1 auto}
+  .res td:last-child{text-align:right!important;flex:0 1 auto;max-width:60%}
+}
