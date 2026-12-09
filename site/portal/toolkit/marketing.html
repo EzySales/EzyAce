@@ -29,7 +29,6 @@
 <div class="panel cap">
   <p class="step">1 · What are you posting?</p>
   <div class="chips" id="type" style="--n:4"><button class="on" data-v="House">🏠 House</button><button data-v="Condo">🏢 Condo</button><button data-v="Shop">🏬 Shop</button><button data-v="Land">🌾 Land</button></div>
-  <div class="chips" id="deal" style="--n:2"><button class="on" data-v="sale">For sale</button><button data-v="rent">For rent</button></div>
 
   <p class="step">2 · Details</p>
   <div class="fields">
@@ -53,28 +52,28 @@
 <script>
 const $ = id => document.getElementById(id);
 const pick = id => $(id).querySelector(".on").dataset.v;
-["type", "deal", "style"].forEach(id => $(id).onclick = e => {
+["type", "style"].forEach(id => $(id).onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   $(id).querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); make();
 });
 const money = v => { const n = parseFloat(String(v).replace(/[^\d.]/g, "")); return n ? "RM" + n.toLocaleString("en-MY") : ""; };
 const make = () => {
-  const type = pick("type"), rent = pick("deal") === "rent", style = pick("style");
+  const type = pick("type"), style = pick("style");
   document.querySelectorAll(".room").forEach(x => x.hidden = type === "Shop" || type === "Land");
   const where = $("where").value.trim(), price = money($("price").value), size = $("size").value.trim();
   const bed = $("bed").value.trim(), bath = $("bath").value.trim();
   const his = $("hi").value.split("\n").map(s => s.trim()).filter(Boolean);
-  const what = `${type} ${rent ? "for Rent" : "for Sale"}`;
+  const what = `${type} for Sale`;
   const head = { simple: `🏡 ${what}${where ? " | " + where : ""}`, hot: `🔥 HOT DEAL: ${what.toUpperCase()}${where ? " | " + where : ""} 🔥`, invest: `📈 Investment Pick: ${what}${where ? " | " + where : ""}` }[style];
   const lines = [head, ""];
-  if (price) lines.push(`💰 ${price}${rent ? " / month" : ""}`);
+  if (price) lines.push(`💰 ${price}`);
   if (!$("bed").closest(".room").hidden && (bed || bath)) lines.push(`🛏 ${bed || "-"} bedrooms  🛁 ${bath || "-"} bathrooms`);
   if (size) lines.push(`📐 ${Number(size.replace(/\D/g, "")).toLocaleString("en-MY") || size} sqft`);
   if (his.length) lines.push("", ...his.map(h => "✅ " + h));
   lines.push("", {
-    simple: rent ? "Ready to move in. Viewing can be arranged." : "A great choice for your family. Viewing can be arranged.",
-    hot: rent ? "Won't last long! Message now to book a viewing." : "Priced to sell, so it won't last long! Message now before it's gone.",
-    invest: rent ? "Good location with steady demand." : "Good for own stay or rental income in a growing area. Ask me for the numbers."
+    simple: "A great choice for your family. Viewing can be arranged.",
+    hot: "Priced to sell, so it won't last long! Message now before it's gone.",
+    invest: "Good for own stay or rental income in a growing area. Ask me for the numbers."
   }[style], "", "📲 PM / WhatsApp for viewing");
   $("out").value = lines.join("\n");
   $("wa").href = "https://wa.me/?text=" + encodeURIComponent($("out").value);
