@@ -39,8 +39,12 @@
   to = "/portal/onboarding.html"
   status = 301
 [[redirects]]
+  from = "/portal/coaching.html"
+  to = "/portal/"
+  status = 301
+[[redirects]]
   from = "/weekly.html"
-  to = "/portal/coaching.html"
+  to = "/portal/"
   status = 301
 [[redirects]]
   from = "/training.html"
